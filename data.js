@@ -2515,7 +2515,8 @@ window.PORTFOLIO = {
       "youtubeId": "VODp6OoK6YM",
       "title": "サナとリリの日常",
       "project": "six",
-      "poster": "https://i.ytimg.com/vi/VODp6OoK6YM/hqdefault.jpg"
+      "poster": "assets/november/sana-lili-film.webp",
+      "posterSource": "タイトル.webp"
     },
     {
       "youtubeId": "rZl4Sd4yidQ",
@@ -2694,6 +2695,16 @@ window.PORTFOLIO = {
       "originalFilename": "COME ALIVE!!.mp3"
     },
     {
+      "id": "track-17",
+      "title": "サナとリリの日常",
+      "artist": "STUDIO GUINNESS",
+      "src": "assets/november/track-17.mp3",
+      "cover": "assets/november/jacket-17.webp",
+      "thumbnail": "assets/november/thumb-17.webp",
+      "duration": 79.8,
+      "originalFilename": "サナとリリの日常.mp3"
+    },
+    {
       "id": "track-16",
       "title": "DARK SWAN",
       "artist": "STUDIO GUINNESS",
@@ -2702,6 +2713,26 @@ window.PORTFOLIO = {
       "thumbnail": "assets/revision/thumbs/work-fb8952729c.webp",
       "duration": 292.76,
       "originalFilename": "DARK_SWAN.mp3"
+    },
+    {
+      "id": "track-18",
+      "title": "にちようび！",
+      "artist": "STUDIO GUINNESS",
+      "src": "assets/november/track-18.mp3",
+      "cover": "assets/november/jacket-18.webp",
+      "thumbnail": "assets/november/thumb-18.webp",
+      "duration": 88.032,
+      "originalFilename": "にちようび！.mp3"
+    },
+    {
+      "id": "track-19",
+      "title": "さなキャン△予告",
+      "artist": "STUDIO GUINNESS",
+      "src": "assets/november/track-19.mp3",
+      "cover": "assets/november/jacket-19.webp",
+      "thumbnail": "assets/november/thumb-19.webp",
+      "duration": 29.904,
+      "originalFilename": "さなキャン△予告.mp3"
     },
     {
       "id": "track-04",
@@ -2812,6 +2843,16 @@ window.PORTFOLIO = {
       "thumbnail": "assets/revision/thumbs/work-356f4907a9.webp",
       "duration": 132.48,
       "originalFilename": "灯りが消える前に.mp3"
+    },
+    {
+      "id": "track-20",
+      "title": "NEXT EPISODE",
+      "artist": "STUDIO GUINNESS",
+      "src": "assets/november/track-20.mp3",
+      "cover": "assets/november/jacket-20.webp",
+      "thumbnail": "assets/november/thumb-20.webp",
+      "duration": 29.664,
+      "originalFilename": "Next Episode.mp3"
     }
   ],
   "profileImage": "assets/identity/about.webp",
