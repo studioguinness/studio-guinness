@@ -74,3 +74,11 @@
 .audio-panel[hidden],.music-control[hidden]{display:none}
 @media(max-width:640px){.audio-tabs{margin-top:24px}.audio-tab{flex:1}.audio-panel .music-deck{margin-top:18px}.music-section .section-heading h2{font-size:clamp(30px,8.6vw,48px)}}
 #audio-panel-voice .music-track-list{max-height:none}
+
+.manga-layout{display:grid;grid-template-columns:1fr minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.manga-book{display:block;width:min(100%,440px)}
+.manga-book img{width:100%;height:auto;border:1px solid var(--line)}
+.manga-caption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.manga-caption span{font:11px monospace;letter-spacing:.07em;color:var(--mei)}
+.manga-stop{display:inline-block;width:.14em;height:.14em;background:var(--mei);margin-left:.045em}
+@media(max-width:700px){.manga-layout{grid-template-columns:1fr}.manga-book{margin-inline:auto}}
