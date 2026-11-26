@@ -51,6 +51,8 @@ for(const anchor of document.querySelectorAll('[data-video]')) {
   if(film)anchor.replaceWith(videoPlayer(film,anchor.querySelector('img')?.getAttribute('src')||film.poster,anchor.classList.contains('hero-film')));
 }
 const filmList=document.getElementById('animation-films');
+const extraRows=[];
+const initialFilmCount=8;
 let filmIndex=0;
 for(const ids of data.videoRows){
   const row=make('div',`animation-row columns-${ids.length}`);
@@ -65,7 +67,19 @@ for(const ids of data.videoRows){
     card.append(videoPlayer(film,film.poster),header,externalLink(`https://youtu.be/${film.youtubeId}`,'YouTubeで見る ↗','video-external'));
     row.append(card);
   }
-  filmList.append(row);
+  if(filmIndex>initialFilmCount && filmIndex-row.childElementCount>=initialFilmCount)extraRows.push(row);
+  else filmList.append(row);
+}
+const moreFilms=document.getElementById('more-films');
+if(extraRows.length){
+  const extraCount=extraRows.reduce((count,row)=>count+row.childElementCount,0);
+  moreFilms.textContent=`残り${extraCount}点を表示`;
+  moreFilms.hidden=false;
+  moreFilms.addEventListener('click',()=>{
+    filmList.append(...extraRows);
+    moreFilms.hidden=true;
+    extraRows[0].querySelector('button')?.focus();
+  },{once:true});
 }
 
 // A stable featured order followed by every other artwork, without duplication.

@@ -2512,6 +2512,12 @@ window.PORTFOLIO = {
       "posterSource": "ANIMATION/THE-SIX表紙.png"
     },
     {
+      "youtubeId": "VODp6OoK6YM",
+      "title": "サナとリリの日常",
+      "project": "six",
+      "poster": "https://i.ytimg.com/vi/VODp6OoK6YM/hqdefault.jpg"
+    },
+    {
       "youtubeId": "rZl4Sd4yidQ",
       "title": "ごちゃまぜ！",
       "project": "gochamaze",
@@ -2630,30 +2636,23 @@ window.PORTFOLIO = {
   "videoRows": [
     [
       "OLDas-qk14I",
-      "rZl4Sd4yidQ"
+      "VODp6OoK6YM"
     ],
     [
+      "rZl4Sd4yidQ",
       "5QB4clhFDeg",
-      "6_sPXqtK844",
-      "dwL_KPfxotU"
+      "6_sPXqtK844"
     ],
     [
+      "dwL_KPfxotU",
       "0FOxR2W_twU",
-      "qfcyWgOztzo",
+      "qfcyWgOztzo"
+    ],
+    [
       "3YF5xZ-abkg"
     ]
   ],
   "music": [
-    {
-      "id": "track-16",
-      "title": "DARK SWAN",
-      "artist": "STUDIO GUINNESS",
-      "src": "assets/revision/audio/track-16.mp3",
-      "cover": "assets/revision/work-fb8952729c.webp",
-      "thumbnail": "assets/revision/thumbs/work-fb8952729c.webp",
-      "duration": 292.76,
-      "originalFilename": "DARK_SWAN.mp3"
-    },
     {
       "id": "track-01",
       "title": "Ⅵ",
@@ -2685,16 +2684,6 @@ window.PORTFOLIO = {
       "originalFilename": "Lost and Found.mp3"
     },
     {
-      "id": "track-04",
-      "title": "Blitz of Six",
-      "artist": "STUDIO GUINNESS",
-      "src": "assets/revision/audio/track-04.mp3",
-      "cover": "assets/revision/work-27a346188b.webp",
-      "thumbnail": "assets/revision/thumbs/work-27a346188b.webp",
-      "duration": 176.42,
-      "originalFilename": "Blitz of Six.mp3"
-    },
-    {
       "id": "track-05",
       "title": "COME ALIVE!!",
       "artist": "STUDIO GUINNESS",
@@ -2703,6 +2692,26 @@ window.PORTFOLIO = {
       "thumbnail": "assets/revision/thumbs/work-45e5d8943d.webp",
       "duration": 136.44,
       "originalFilename": "COME ALIVE!!.mp3"
+    },
+    {
+      "id": "track-16",
+      "title": "DARK SWAN",
+      "artist": "STUDIO GUINNESS",
+      "src": "assets/revision/audio/track-16.mp3",
+      "cover": "assets/revision/work-fb8952729c.webp",
+      "thumbnail": "assets/revision/thumbs/work-fb8952729c.webp",
+      "duration": 292.76,
+      "originalFilename": "DARK_SWAN.mp3"
+    },
+    {
+      "id": "track-04",
+      "title": "Blitz of Six",
+      "artist": "STUDIO GUINNESS",
+      "src": "assets/revision/audio/track-04.mp3",
+      "cover": "assets/revision/work-27a346188b.webp",
+      "thumbnail": "assets/revision/thumbs/work-27a346188b.webp",
+      "duration": 176.42,
+      "originalFilename": "Blitz of Six.mp3"
     },
     {
       "id": "track-06",

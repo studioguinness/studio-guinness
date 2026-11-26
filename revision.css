@@ -82,3 +82,7 @@
 .manga-caption span{font:11px monospace;letter-spacing:.07em;color:var(--mei)}
 .manga-stop{display:inline-block;width:.14em;height:.14em;background:var(--mei);margin-left:.045em}
 @media(max-width:700px){.manga-layout{grid-template-columns:1fr}.manga-book{margin-inline:auto}}
+
+.animation-row.columns-1{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:640px){.animation-row.columns-1{grid-template-columns:1fr}}
+#more-films[hidden]{display:none}
