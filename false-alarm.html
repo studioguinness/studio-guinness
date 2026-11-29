@@ -124,6 +124,16 @@ h1 .title-square{display:inline-block;width:.14em;height:.14em;background:var(--
 .thumb .mini{background-image:url("assets/false-alarm/index.webp");background-size:500% 600%;background-origin:border-box}
 .thumbs{max-height:47vh;overflow-y:auto;padding:4px}
 @media(max-width:350px){.tools button{font-size:12px}.zoom,.screen-toggle{padding-inline:5px}}
+.reader.showing-outro .paper{visibility:hidden;pointer-events:none}
+.contest-card{position:absolute;z-index:2;inset:0 clamp(52px,8%,84px);overflow:auto;display:flex;padding:18px;box-sizing:border-box}
+.contest-card[hidden],.zoom[hidden]{display:none}
+.contest-inner{margin:auto;width:min(100%,30rem);text-align:center}
+.contest-vote{display:block;border:1px solid var(--yellow);padding:clamp(16px,3vw,32px);color:var(--ink);line-height:1.65}
+.contest-vote strong{display:block;color:var(--yellow);font-size:clamp(20px,2.4vw,32px);line-height:1.35}
+.contest-vote span{display:block;margin-top:12px;font-size:clamp(14px,1.45vw,17px)}
+.contest-vote:hover,.contest-vote:focus-visible{background:var(--panel)}
+.contest-home{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px),(hover:none) and (max-height:550px){.contest-card{inset:0;padding:12px}}
 </style>
 </head>
 <body>
@@ -132,11 +142,20 @@ h1 .title-square{display:inline-block;width:.14em;height:.14em;background:var(--
 <aside><p class="series">THE SIX MAIDS</p><h1>FALSE <br>ALARM<span class="title-square" aria-hidden="true"></span></h1><p class="issue">COMIC EDITION / #01</p>
 <nav class="index" aria-label="ページ一覧"><div class="meta"><h2>ページ一覧</h2><span class="counter" id="total"></span></div><div class="thumbs" id="thumbs"></div></nav></aside>
 <section class="reader" aria-label="漫画ビューアー">
-<div class="tools"><span class="page" aria-live="polite" aria-atomic="true"><small>PAGE</small><b id="current">01</b> / <span id="count"></span></span>
+<div class="tools"><span class="page" aria-live="polite" aria-atomic="true"><small>PAGE</small><b id="current">01</b><span id="page-total"> / <span id="count"></span></span></span>
 <div class="stepbar" hidden><button data-step="1" aria-label="次のページ"><i class="chev"></i></button><button data-step="-1" aria-label="前のページ"><i class="chev"></i></button></div>
 <div class="view-actions"><button class="zoom" aria-pressed="false">＋ 拡大</button>
 <button class="screen-toggle" aria-pressed="false">全画面</button></div></div>
-<div class="stage"><img class="paper" width="1416" height="2000" draggable="false" alt="">
+<div class="stage" tabindex="-1"><img class="paper" width="1416" height="2000" draggable="false" alt="">
+<div class="contest-card" hidden>
+  <div class="contest-inner">
+    <a class="contest-vote" href="https://pixai.art/ja/manga-contest" target="_blank" rel="noopener noreferrer">
+      <strong>PixAI漫画コンテスト参加中！！</strong>
+      <span>PixAIユーザーで楽しんでもらえたら投票お願いします！</span>
+    </a>
+    <a class="contest-home" href="./">TOPページへ</a>
+  </div>
+</div>
 <button class="nav next" data-step="1" aria-label="次のページ"><i class="chev"></i></button>
 <button class="nav prev" data-step="-1" aria-label="前のページ"><i class="chev"></i></button></div>
 <p class="foot"><span id="hint">← 次のページ</span><span>右綴じ</span></p>
@@ -268,6 +287,8 @@ const pages = [
 const paper = document.querySelector('.paper');
 const reader = document.querySelector('.reader');
 const stage = document.querySelector('.stage');
+const contest = document.querySelector('.contest-card');
+const vote = contest.querySelector('.contest-vote');
 const zoom = document.querySelector('.zoom');
 const compact = matchMedia('(max-width:760px), (hover:none) and (max-height:550px)');
 const screenToggle = document.querySelector('.screen-toggle');
@@ -335,27 +356,40 @@ const thumbs = pages.map((page,index) => {
 document.querySelector('#total').textContent = pages.length + ' PAGES';
 document.querySelector('#count').textContent = number(pages.length);
 function show(index) {
-  if(index < 0 || index >= pages.length) return;
+  if(index < 0 || index > pages.length) return;
+  const wasOnContest = current === pages.length;
+  const onContest = index === pages.length;
   current = index;
-  paper.src = pages[index].src;
-  paper.alt = (index + 1) + 'ページ。' + pages[index].alt;
-  document.querySelector('#current').textContent = number(index + 1);
+  reader.classList.toggle('showing-outro',onContest);
+  reader.classList.toggle('enlarged',enlarged && !onContest);
+  contest.hidden = !onContest;
+  zoom.hidden = onContest;
+  document.querySelector('#page-total').hidden = onContest;
+  document.querySelector('.page small').hidden = onContest;
+  document.querySelector('#current').textContent = onContest ? '投票案内' : number(index + 1);
+  if(!onContest){
+    paper.src = pages[index].src;
+    paper.alt = (index + 1) + 'ページ。' + pages[index].alt;
+  }
   thumbs.forEach((button,i) => {
     if(i === index) button.setAttribute('aria-current','page');
     else button.removeAttribute('aria-current');
   });
   for(const button of document.querySelectorAll('[data-step]')){
     const target = index + Number(button.dataset.step);
-    button.disabled = target < 0 || target >= pages.length;
+    button.disabled = target < 0 || target > pages.length;
   }
   stage.scrollTop = 0;
   stage.scrollLeft = enlarged ? stage.scrollWidth : 0;
   updateTools();
+  if(onContest && !wasOnContest) vote.focus({preventScroll:true});
+  if(wasOnContest && !onContest) stage.focus({preventScroll:true});
 }
 function updateTools(){
-  document.querySelector('.stepbar').hidden = !compact.matches && !enlarged;
+  document.querySelector('.stepbar').hidden = !compact.matches && !enlarged && current !== pages.length;
   const hint = document.querySelector('#hint');
-  if(current === pages.length - 1) hint.textContent = '完　／　最終ページ';
+  if(current === pages.length) hint.textContent = '→ 最終ページに戻る';
+  else if(current === pages.length - 1) hint.textContent = '完　／　← 投票案内へ';
   else if(enlarged) hint.textContent = 'スクロールで原稿を移動';
   else hint.textContent = compact.matches ? '左側をタップで次へ' : '← 次のページ　 /　 → 前のページ';
 }
@@ -386,17 +420,18 @@ paper.addEventListener('click', event => {
   const box = paper.getBoundingClientRect();
   show(current + (event.clientX < box.left + box.width / 2 ? 1 : -1));
 });
-paper.addEventListener('touchstart', event => {
+stage.addEventListener('touchstart', event => {
   ignoreClick = false;
   touchStart = null;
-  if(enlarged || event.touches.length !== 1 || (window.visualViewport?.scale ?? 1) > 1.02){
+  if(event.target !== paper && !contest.contains(event.target)) return;
+  if((enlarged && current !== pages.length) || event.touches.length !== 1 || (window.visualViewport?.scale ?? 1) > 1.02){
     ignoreClick = true;
     return;
   }
   touchStart = [event.touches[0].clientX,event.touches[0].clientY];
 },{passive:true});
-paper.addEventListener('touchcancel', () => {touchStart = null;ignoreClick = true;});
-paper.addEventListener('touchend', event => {
+stage.addEventListener('touchcancel', () => {touchStart = null;ignoreClick = true;});
+stage.addEventListener('touchend', event => {
   if(!touchStart) return;
   const touch = event.changedTouches[0];
   const dx = touch.clientX - touchStart[0], dy = touch.clientY - touchStart[1];
@@ -404,10 +439,11 @@ paper.addEventListener('touchend', event => {
   if(Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
   ignoreClick = true;
   if(Math.abs(dx) >= 35 && Math.abs(dx) > Math.abs(dy)*1.4){
+    if(event.cancelable) event.preventDefault();
     // 右綴じ。左にある次ページを右へ引き込む。
     show(current + (dx > 0 ? 1 : -1));
   }
-},{passive:true});
+},{passive:false});
 paper.addEventListener('pointerdown',event => {if(event.pointerType === 'mouse') ignoreClick = false;});
 compact.addEventListener('change',updateTools);
 show(0);
