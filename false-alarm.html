@@ -128,9 +128,9 @@ h1 .title-square{display:inline-block;width:.14em;height:.14em;background:var(--
 .contest-card{position:absolute;z-index:2;inset:0 clamp(52px,8%,84px);overflow:auto;display:flex;padding:18px;box-sizing:border-box}
 .contest-card[hidden],.zoom[hidden]{display:none}
 .contest-inner{margin:auto;width:min(100%,30rem);text-align:center}
-.contest-vote{display:block;border:1px solid var(--yellow);padding:clamp(16px,3vw,32px);color:var(--ink);line-height:1.65}
-.contest-vote strong{display:block;color:var(--yellow);font-size:clamp(20px,2.4vw,32px);line-height:1.35}
-.contest-vote span{display:block;margin-top:12px;font-size:clamp(14px,1.45vw,17px)}
+.contest-vote{display:block;container-type:inline-size;white-space:nowrap;border:1px solid var(--yellow);padding:clamp(16px,3vw,32px);color:var(--ink);line-height:1.65}
+.contest-vote strong{display:block;color:var(--yellow);font-size:min(clamp(20px,2.4vw,32px),6.4cqi);line-height:1.35}
+.contest-vote span{display:block;margin-top:12px;font-size:min(clamp(14px,1.45vw,17px),5.3cqi)}
 .contest-vote:hover,.contest-vote:focus-visible{background:var(--panel)}
 .contest-home{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px),(hover:none) and (max-height:550px){.contest-card{inset:0;padding:12px}}
@@ -151,7 +151,7 @@ h1 .title-square{display:inline-block;width:.14em;height:.14em;background:var(--
   <div class="contest-inner">
     <a class="contest-vote" href="https://pixai.art/ja/manga-contest" target="_blank" rel="noopener noreferrer">
       <strong>PixAI漫画コンテスト参加中！！</strong>
-      <span>PixAIユーザーで楽しんでもらえたら投票お願いします！</span>
+      <span>楽しんでもらえたら投票お願いします！</span>
     </a>
     <a class="contest-home" href="./">TOPページへ</a>
   </div>
