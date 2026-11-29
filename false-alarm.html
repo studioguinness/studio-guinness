@@ -2,32 +2,413 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141615">
-<meta name="description" content="THE SIX MAIDS 漫画版『FALSE ALARM』の予告ページ。">
+<title>FALSE ALARM #01 | THE SIX MAIDS — STUDIO GUINNESS</title>
+<meta name="description" content="THE SIX MAIDS『FALSE ALARM』第1話。全30ページを右綴じで読む。">
 <meta property="og:title" content="FALSE ALARM ■ | THE SIX MAIDS">
-<meta property="og:description" content="漫画版 FALSE ALARM #01 — COMING SOON">
 <meta property="og:type" content="website">
+<meta property="og:description" content="六人のメイドの壮大なるカラ騒ぎ。漫画版・全30ページ。">
 <meta property="og:url" content="https://studioguinness.github.io/studio-guinness/false-alarm.html">
-<meta property="og:image" content="https://studioguinness.github.io/studio-guinness/assets/november/false-alarm-cover.webp">
-<title>FALSE ALARM — THE SIX MAIDS | STUDIO GUINNESS</title>
-<link rel="icon" href="assets/identity/favicon-32.png" sizes="32x32">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="revision.css">
+<meta property="og:image" content="https://studioguinness.github.io/studio-guinness/assets/false-alarm/01.webp">
+<link rel="icon" href="assets/identity/favicon-32.png">
 <style>
-.teaser{min-height:65vh;display:grid;align-content:center;padding-block:clamp(56px,9vh,120px)}
-.teaser h1{white-space:normal;font-size:clamp(40px,10vw,140px);line-height:1;letter-spacing:-.055em;margin:18px 0}
-.teaser-status{font-weight:700;letter-spacing:.14em;color:var(--mei)}
-.teaser-back{justify-self:start;margin-top:clamp(38px,7vh,70px)}
+:root{color-scheme:dark;--bg:#141615;--panel:#1c1f1d;--ink:#f3ebdd;--muted:#aeafa5;--line:#373b35;--yellow:#efcb5b;--outer:clamp(16px,3.2vw,58px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
+button:disabled{opacity:.24;cursor:default}
+header{display:flex;height:66px;justify-content:space-between;align-items:center;margin:0 var(--outer);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;line-height:1.05;letter-spacing:.075em}
+.brand svg{width:32px;height:36px;fill:none;stroke:currentColor;stroke-width:1.5}
+.return{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);min-height:44px}
+.return:hover,.brand:hover{color:var(--yellow)}
+.back{font-size:18px}
+main{display:grid;grid-template-columns:clamp(220px,23vw,350px) minmax(0,1fr);min-height:calc(100vh - 66px);min-height:calc(100dvh - 66px);padding:22px var(--outer) 22px;gap:clamp(20px,3.5vw,66px)}
+aside{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(14px,4vh,50px) 0 6px;min-width:0}
+.series{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--yellow);display:flex;align-items:center;gap:10px;margin:0}
+.series:before{content:"";height:2px;width:22px;background:var(--yellow)}
+h1{font-size:clamp(52px,5.8vw,104px);letter-spacing:-.075em;line-height:.84;margin:23px 0 17px;font-weight:900}
+h1 .title-square{display:inline-block;width:.14em;height:.14em;background:var(--yellow);margin-left:.055em;vertical-align:baseline}
+.issue{margin:0;font-size:13px;letter-spacing:.12em;color:var(--muted);font-weight:700}
+.index{margin-top:auto;padding-top:30px;width:100%}
+.meta{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;border-top:1px solid var(--line);padding-top:14px}
+.meta h2{font-size:13px;letter-spacing:.1em;margin:0}
+.counter{font:13px ui-monospace,monospace;color:var(--muted)}
+.thumbs{display:flex;flex-wrap:wrap;gap:7px;direction:rtl;justify-content:flex-start}
+.thumb{width:calc((100% - 28px)/5);max-width:68px;min-height:44px;display:grid;gap:5px;justify-items:center;padding-top:3px;color:var(--muted);font:12px ui-monospace,monospace}
+.thumb .mini{width:100%;aspect-ratio:1416/2000;display:block;object-fit:contain;opacity:.58;border:2px solid transparent}
+.thumb:hover .mini,.thumb[aria-current] .mini{opacity:1}
+.thumb[aria-current]{color:var(--yellow)}
+.thumb[aria-current] .mini{border-color:var(--yellow)}
+.reader{min-width:0;display:flex;flex-direction:column}
+.tools{min-height:40px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.page{font:14px ui-monospace,monospace;letter-spacing:.05em;color:var(--muted)}
+.page b{color:var(--ink);font-weight:700}.page small{font:inherit;margin-right:8px}
+.zoom,.screen-toggle{border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;min-height:36px}
+.zoom[aria-pressed=true],.zoom:hover,.screen-toggle[aria-pressed=true],.screen-toggle:hover{border-color:var(--yellow);color:var(--yellow)}
+.stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#101210;border:1px solid #292d28}
+.paper{display:block;max-width:calc(100% - 124px);max-height:calc(100vh - 197px);max-height:calc(100dvh - 197px);width:auto;height:auto;object-fit:contain;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.paper{position:relative;z-index:1}
+.nav{position:absolute;inset-block:0;width:50%;display:flex;align-items:center;padding:0 8px;color:var(--ink)}
+.next{left:0;justify-content:flex-start}
+.prev{right:0;justify-content:flex-end}
+.nav::before{content:"";position:absolute;width:42px;height:42px;border:1px solid #494d43;border-radius:50%;background:var(--panel)}
+.nav .chev{position:relative;margin-inline:17px}
+.nav:focus-visible{outline-offset:-5px}
+@media(hover:hover) and (pointer:fine){
+ .next:enabled{cursor:url("data:image/png;base64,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") 15 16, pointer}
+ .prev:enabled{cursor:url("data:image/png;base64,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") 70 16, pointer}
+ .nav:enabled:hover::before,.nav:enabled:hover .chev{opacity:0}
+}
+.chev{width:10px;height:10px;border-top:2px solid currentColor;border-left:2px solid currentColor;transform:translateX(2px) rotate(-45deg)}
+.prev .chev{transform:translateX(-2px) rotate(135deg)}
+.foot{font-size:12px;color:var(--muted);letter-spacing:.04em;line-height:1.5;margin:9px 0 0;display:flex;justify-content:space-between;gap:8px}
+.reader.enlarged .stage{align-items:flex-start;overflow:auto;height:calc(100dvh - 173px);flex:none;display:block;overscroll-behavior:contain}
+.reader.enlarged .paper{width:max(100%,min(850px,1416px));max-width:1416px;max-height:none;height:auto;margin:auto;touch-action:auto}
+.reader.enlarged .nav{display:none}
+.stepbar{display:flex;align-items:center;gap:6px}
+.stepbar button{min-width:44px;height:36px;border:1px solid var(--line);border-radius:20px;display:grid;place-items:center}
+.stepbar button[data-step="-1"] .chev{transform:translateX(-2px) rotate(135deg)}
+.stepbar[hidden]{display:none}
+@media(max-width:760px), (hover:none) and (max-height:550px){
+ header{height:48px}.brand{font-size:10px;gap:7px}.brand svg{width:24px;height:27px}.return{font-size:12px}
+ main{display:flex;flex-direction:column;gap:0;padding:0 0 12px;min-height:0}aside{padding:14px var(--outer) 0;display:grid;grid-template-columns:1fr auto;align-items:end;gap:5px}
+ h1{font-size:clamp(25px,6.8vw,44px);line-height:1;letter-spacing:-.055em;margin:0;grid-column:1}h1 br{display:none}
+ .series{font-size:10px;grid-column:1/-1;gap:6px}.series:before{width:13px}.issue{font-size:10px;letter-spacing:.06em}
+ .reader{margin-top:8px}.tools{margin:0 var(--outer) 6px;min-height:38px}.page,.zoom{font-size:12px}.stage{border:0}
+ .paper{max-width:100%;max-height:calc(100vh - 194px);max-height:calc(100dvh - 194px)}.nav::before,.nav .chev{display:none}
+ .stepbar button,.zoom{height:40px}.index{display:none}.foot{padding:0 var(--outer)}
+ .reader.enlarged .stage{height:calc(100dvh - 192px)}
+}
+@media(max-height:460px) and (orientation:landscape){
+ header{height:38px}main{padding-block:4px}.tools{margin-bottom:2px}.paper{max-height:calc(100dvh - 115px)}.reader.enlarged .stage{height:calc(100dvh - 115px)}
+ aside{padding:4px 0}.index{padding-top:6px}h1{font-size:40px;margin:8px 0}.foot{margin-top:4px}
+}
+.view-actions{display:flex;gap:6px;align-items:center}
+.reading-screen-open,.reading-screen-open body{overflow:hidden}
+.reading-screen-open header,.reading-screen-open aside{display:none}
+.reader.reading-screen{
+ position:fixed;inset:0;z-index:100;margin:0;width:100%;height:100vh;height:100dvh;
+ box-sizing:border-box;background:#101210;
+ padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)
+}
+.reader.reading-screen .stage{order:0;flex:1 1 0;min-height:0;border:0;container-type:size}
+.reader.reading-screen:not(.enlarged) .paper{max-width:100%;max-height:100%;max-height:100cqh}
+.reader.reading-screen .tools{order:1;flex:none;min-height:50px;margin:0;padding:3px 12px;background:var(--bg);border-top:1px solid var(--line)}
+.reader.reading-screen .foot{display:none}
+@media(max-width:760px), (hover:none) and (max-height:550px){
+ body{height:100vh;height:100dvh;min-height:270px;display:flex;flex-direction:column}
+ header{flex:none;height:calc(44px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+ main{flex:1;min-height:0;padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+ aside{flex:none;padding:8px var(--outer)}
+ .reader{flex:1;min-height:0;margin:0}
+ .reader .stage{order:0;container-type:size;min-height:0;flex:1 1 0;border:0}
+ .reader:not(.enlarged) .paper{max-width:100%;max-height:100%;max-height:100cqh}
+ .reader.enlarged .stage{flex:1 1 0;height:auto}
+ .reader.enlarged .paper{width:clamp(100%,165vw,1416px);max-width:none}
+ .reader .foot{order:1;margin:0;padding:2px var(--outer);font-size:11px}
+ .reader .tools{order:2;flex:none;gap:4px;margin:0;padding:3px 8px;min-height:50px;border-top:1px solid var(--line)}
+ .tools .page{font-size:13px;white-space:nowrap}.page small{display:none}
+ .view-actions,.stepbar{gap:3px}.tools button{min-width:44px;min-height:44px;font-size:13px}
+ .zoom,.screen-toggle{padding:4px 9px;white-space:nowrap}
+}
+@media(orientation:landscape) and (max-height:550px) and (hover:none){
+ header{height:32px}aside{display:flex;flex-flow:row;align-items:center;gap:12px;padding:4px var(--outer)}
+ h1{font-size:22px;margin:0}.series{font-size:10px}.reader .foot{display:none}
+ .reader.enlarged .paper{width:100%}
+}
+.thumb .mini{background-image:url("assets/false-alarm/index.webp");background-size:500% 600%;background-origin:border-box}
+.thumbs{max-height:47vh;overflow-y:auto;padding:4px}
+@media(max-width:350px){.tools button{font-size:12px}.zoom,.screen-toggle{padding-inline:5px}}
 </style>
 </head>
 <body>
-<header class="header wrap"><a class="brand" href="./" aria-label="Studio Guinness トップ"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M11 4 34 6 42 24 29 41 8 37 2 17Z"/></svg><span>STUDIO<br>GUINNESS</span></a><span class="header-note">INDEPENDENT CREATIVE STUDIO</span></header>
-<main class="teaser wrap">
-<p class="eyebrow">THE SIX MAIDS / MANGA #01</p>
-<h1 lang="en">FALSE ALARM<span class="manga-stop" aria-hidden="true"></span></h1>
-<p class="teaser-status" lang="en">COMING SOON</p>
-<a class="outline-button teaser-back" href="./">← トップページへ</a>
-</main>
-</body>
-</html>
+<header><a class="brand" href="./" aria-label="STUDIO GUINNESS トップ"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M11 4 34 6 42 24 29 41 8 37 2 17Z"/></svg><span>STUDIO<br>GUINNESS</span></a><a class="return" href="./"><span class="back" aria-hidden="true">↶</span> トップページへ</a></header>
+<main>
+<aside><p class="series">THE SIX MAIDS</p><h1>FALSE <br>ALARM<span class="title-square" aria-hidden="true"></span></h1><p class="issue">COMIC EDITION / #01</p>
+<nav class="index" aria-label="ページ一覧"><div class="meta"><h2>ページ一覧</h2><span class="counter" id="total"></span></div><div class="thumbs" id="thumbs"></div></nav></aside>
+<section class="reader" aria-label="漫画ビューアー">
+<div class="tools"><span class="page" aria-live="polite" aria-atomic="true"><small>PAGE</small><b id="current">01</b> / <span id="count"></span></span>
+<div class="stepbar" hidden><button data-step="1" aria-label="次のページ"><i class="chev"></i></button><button data-step="-1" aria-label="前のページ"><i class="chev"></i></button></div>
+<div class="view-actions"><button class="zoom" aria-pressed="false">＋ 拡大</button>
+<button class="screen-toggle" aria-pressed="false">全画面</button></div></div>
+<div class="stage"><img class="paper" width="1416" height="2000" draggable="false" alt="">
+<button class="nav next" data-step="1" aria-label="次のページ"><i class="chev"></i></button>
+<button class="nav prev" data-step="-1" aria-label="前のページ"><i class="chev"></i></button></div>
+<p class="foot"><span id="hint">← 次のページ</span><span>右綴じ</span></p>
+</section></main>
+<noscript>ページをめくるにはJavaScriptを有効にしてください。</noscript>
+<script>
+const pages = [
+  {
+    "src": "assets/false-alarm/01.webp",
+    "alt": "表紙"
+  },
+  {
+    "src": "assets/false-alarm/02.webp",
+    "alt": "ヴェルハイムの森と屋敷"
+  },
+  {
+    "src": "assets/false-alarm/03.webp",
+    "alt": "国境警備を担う六人のメイド"
+  },
+  {
+    "src": "assets/false-alarm/04.webp",
+    "alt": "エリが屋敷の朝に紛失を訴える"
+  },
+  {
+    "src": "assets/false-alarm/05.webp",
+    "alt": "エリと仲間たちのやりとり"
+  },
+  {
+    "src": "assets/false-alarm/06.webp",
+    "alt": "スズのお説教"
+  },
+  {
+    "src": "assets/false-alarm/07.webp",
+    "alt": "リリが洗濯物の記録を確かめる"
+  },
+  {
+    "src": "assets/false-alarm/08.webp",
+    "alt": "ご主人様の身を案じるメイドたち"
+  },
+  {
+    "src": "assets/false-alarm/09.webp",
+    "alt": "メイの登場"
+  },
+  {
+    "src": "assets/false-alarm/10.webp",
+    "alt": "作戦会議"
+  },
+  {
+    "src": "assets/false-alarm/11.webp",
+    "alt": "メイが役割を割り振る"
+  },
+  {
+    "src": "assets/false-alarm/12.webp",
+    "alt": "シノの監視"
+  },
+  {
+    "src": "assets/false-alarm/13.webp",
+    "alt": "街で聞き込みをするエリ"
+  },
+  {
+    "src": "assets/false-alarm/14.webp",
+    "alt": "資料に目を通すリリ"
+  },
+  {
+    "src": "assets/false-alarm/15.webp",
+    "alt": "手配書を囲む六人"
+  },
+  {
+    "src": "assets/false-alarm/16.webp",
+    "alt": "出動の指示"
+  },
+  {
+    "src": "assets/false-alarm/17.webp",
+    "alt": "ザコーネの演説"
+  },
+  {
+    "src": "assets/false-alarm/18.webp",
+    "alt": "サナの偵察"
+  },
+  {
+    "src": "assets/false-alarm/19.webp",
+    "alt": "シノの一撃"
+  },
+  {
+    "src": "assets/false-alarm/20.webp",
+    "alt": "スズが踏み込む"
+  },
+  {
+    "src": "assets/false-alarm/21.webp",
+    "alt": "スズの反撃"
+  },
+  {
+    "src": "assets/false-alarm/22.webp",
+    "alt": "メイとザコーネの対峙"
+  },
+  {
+    "src": "assets/false-alarm/23.webp",
+    "alt": "メイの見取り稽古"
+  },
+  {
+    "src": "assets/false-alarm/24.webp",
+    "alt": "蹴りをかわすメイ"
+  },
+  {
+    "src": "assets/false-alarm/25.webp",
+    "alt": "ザコーネの弁明"
+  },
+  {
+    "src": "assets/false-alarm/26.webp",
+    "alt": "メイが構える"
+  },
+  {
+    "src": "assets/false-alarm/27.webp",
+    "alt": "メイの一撃"
+  },
+  {
+    "src": "assets/false-alarm/28.webp",
+    "alt": "決着"
+  },
+  {
+    "src": "assets/false-alarm/29.webp",
+    "alt": "帰り道のエリとスズ"
+  },
+  {
+    "src": "assets/false-alarm/30.webp",
+    "alt": "サナのシュシュ。完"
+  }
+];
+const paper = document.querySelector('.paper');
+const reader = document.querySelector('.reader');
+const stage = document.querySelector('.stage');
+const zoom = document.querySelector('.zoom');
+const compact = matchMedia('(max-width:760px), (hover:none) and (max-height:550px)');
+const screenToggle = document.querySelector('.screen-toggle');
+const root = document.documentElement;
+
+function setReadingScreen(active) {
+  reader.classList.toggle('reading-screen',active);
+  root.classList.toggle('reading-screen-open',active);
+  screenToggle.textContent = active ? '全画面を終了' : '全画面';
+  screenToggle.setAttribute('aria-pressed',String(active));
+}
+
+function nativeScreen() {
+  return document.fullscreenElement || document.webkitFullscreenElement;
+}
+
+async function toggleScreen() {
+  if (screenToggle.disabled) return;
+  screenToggle.disabled = true;
+  try {
+    if (reader.classList.contains('reading-screen')) {
+      if (nativeScreen() === reader) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        await exit.call(document);
+      }
+      setReadingScreen(false);
+    } else {
+      // Keep viewport-filling reading available even when native fullscreen is unavailable.
+      setReadingScreen(true);
+      const enter = reader.requestFullscreen || reader.webkitRequestFullscreen;
+      if (enter) await enter.call(reader);
+    }
+  } catch {
+    setReadingScreen(true);
+  } finally {
+    screenToggle.disabled = false;
+    screenToggle.focus({preventScroll:true});
+  }
+}
+
+function syncNativeScreen() {
+  setReadingScreen(nativeScreen() === reader);
+}
+screenToggle.addEventListener('click',toggleScreen);
+document.addEventListener('fullscreenchange',syncNativeScreen);
+document.addEventListener('webkitfullscreenchange',syncNativeScreen);
+const number = value => String(value).padStart(2,'0');
+let current = 0;
+let enlarged = false;
+let touchStart = null;
+let ignoreClick = false;
+const thumbs = pages.map((page,index) => {
+  const button = document.createElement('button');
+  button.className = 'thumb';
+  button.setAttribute('aria-label', (index + 1) + 'ページへ');
+  const img = document.createElement('span');
+  img.className = 'mini';
+  img.setAttribute('aria-hidden','true');
+  img.style.backgroundPosition = (index % 5 * 25) + '% ' + (Math.floor(index / 5) * 20) + '%';
+  button.append(img,number(index + 1));
+  button.addEventListener('click', () => show(index));
+  document.querySelector('#thumbs').append(button);
+  return button;
+});
+document.querySelector('#total').textContent = pages.length + ' PAGES';
+document.querySelector('#count').textContent = number(pages.length);
+function show(index) {
+  if(index < 0 || index >= pages.length) return;
+  current = index;
+  paper.src = pages[index].src;
+  paper.alt = (index + 1) + 'ページ。' + pages[index].alt;
+  document.querySelector('#current').textContent = number(index + 1);
+  thumbs.forEach((button,i) => {
+    if(i === index) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  });
+  for(const button of document.querySelectorAll('[data-step]')){
+    const target = index + Number(button.dataset.step);
+    button.disabled = target < 0 || target >= pages.length;
+  }
+  stage.scrollTop = 0;
+  stage.scrollLeft = enlarged ? stage.scrollWidth : 0;
+  updateTools();
+}
+function updateTools(){
+  document.querySelector('.stepbar').hidden = !compact.matches && !enlarged;
+  const hint = document.querySelector('#hint');
+  if(current === pages.length - 1) hint.textContent = '完　／　最終ページ';
+  else if(enlarged) hint.textContent = 'スクロールで原稿を移動';
+  else hint.textContent = compact.matches ? '左側をタップで次へ' : '← 次のページ　 /　 → 前のページ';
+}
+zoom.addEventListener('click', () => {
+  enlarged = !enlarged;
+  reader.classList.toggle('enlarged',enlarged);
+  zoom.setAttribute('aria-pressed',String(enlarged));
+  zoom.textContent = enlarged ? '− 全体表示' : '＋ 拡大';
+  stage.scrollTop = 0;
+  stage.scrollLeft = enlarged ? stage.scrollWidth : 0;
+  updateTools();
+});
+document.querySelectorAll('[data-step]').forEach(button => {
+  button.addEventListener('click', () => show(current + Number(button.dataset.step)));
+});
+document.addEventListener('keydown', event => {
+  if(event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if(event.key === 'ArrowLeft' || event.key === 'ArrowRight'){
+    event.preventDefault();
+    show(current + (event.key === 'ArrowLeft' ? 1 : -1));
+  } else if(event.key === 'Escape'){
+    if(reader.classList.contains('reading-screen')) toggleScreen();
+    else if(enlarged) zoom.click();
+  }
+});
+paper.addEventListener('click', event => {
+  if(enlarged || ignoreClick || (window.visualViewport?.scale ?? 1) > 1.02) return;
+  const box = paper.getBoundingClientRect();
+  show(current + (event.clientX < box.left + box.width / 2 ? 1 : -1));
+});
+paper.addEventListener('touchstart', event => {
+  ignoreClick = false;
+  touchStart = null;
+  if(enlarged || event.touches.length !== 1 || (window.visualViewport?.scale ?? 1) > 1.02){
+    ignoreClick = true;
+    return;
+  }
+  touchStart = [event.touches[0].clientX,event.touches[0].clientY];
+},{passive:true});
+paper.addEventListener('touchcancel', () => {touchStart = null;ignoreClick = true;});
+paper.addEventListener('touchend', event => {
+  if(!touchStart) return;
+  const touch = event.changedTouches[0];
+  const dx = touch.clientX - touchStart[0], dy = touch.clientY - touchStart[1];
+  touchStart = null;
+  if(Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+  ignoreClick = true;
+  if(Math.abs(dx) >= 35 && Math.abs(dx) > Math.abs(dy)*1.4){
+    // 右綴じ。左にある次ページを右へ引き込む。
+    show(current + (dx > 0 ? 1 : -1));
+  }
+},{passive:true});
+paper.addEventListener('pointerdown',event => {if(event.pointerType === 'mouse') ignoreClick = false;});
+compact.addEventListener('change',updateTools);
+show(0);
+</script></body></html>
