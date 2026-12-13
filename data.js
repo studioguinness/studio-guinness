@@ -2528,11 +2528,11 @@ window.PORTFOLIO = {
       "posterSource": "ANIMATION/ごちゃまぜFINAL_FIX.png"
     },
     {
-      "youtubeId": "5QB4clhFDeg",
-      "title": "LOST & FOUND",
+      "youtubeId": "_cl9VRyez2Y",
+      "title": "LOST & FOUND（ASTRAL EDITION）",
       "project": "six",
       "titleStatus": "provided-revision",
-      "sourceTitle": "THE SIX MAIDS : No.02「LOST & FOUND」｜AI Anime Short Film",
+      "sourceTitle": "LOST & FOUND（ASTRAL EDITION）",
       "poster": "assets/revision/work-cf92cb8c6c.webp",
       "posterSource": "ANIMATION/LOST＆FOUND.png"
     },
@@ -2579,6 +2579,15 @@ window.PORTFOLIO = {
       "title": "DREADNOUGHT",
       "titleStatus": "provided-revision",
       "posterSource": "ANIMATION/DREADNOUGHTCJYEサムネ.png"
+    },
+    {
+      "youtubeId": "5QB4clhFDeg",
+      "title": "LOST & FOUND（旧版）",
+      "project": "six",
+      "titleStatus": "provided-revision",
+      "sourceTitle": "THE SIX MAIDS : No.02「LOST & FOUND」｜AI Anime Short Film",
+      "poster": "assets/revision/work-cf92cb8c6c.webp",
+      "posterSource": "ANIMATION/LOST＆FOUND.png"
     }
   ],
   "links": [
@@ -2641,7 +2650,7 @@ window.PORTFOLIO = {
     ],
     [
       "rZl4Sd4yidQ",
-      "5QB4clhFDeg",
+      "_cl9VRyez2Y",
       "6_sPXqtK844"
     ],
     [
@@ -2651,6 +2660,9 @@ window.PORTFOLIO = {
     ],
     [
       "3YF5xZ-abkg"
+    ],
+    [
+      "5QB4clhFDeg"
     ]
   ],
   "music": [
