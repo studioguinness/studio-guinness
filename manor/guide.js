@@ -8,6 +8,7 @@
   const params=new URL(window.manorFromDoor||location.href).searchParams;
   const read=key=>{try{return sessionStorage.getItem('studio-guinness.'+key)}catch{return null}};
   const save=(key,value)=>{try{sessionStorage.setItem('studio-guinness.'+key,value)}catch{}};
+  const instant=params.get('skip')==='1';
   const id=(params.get('guide')||read('guide')||boot?.dataset.guide||'mei').toUpperCase();
   // The surrounding site can keep its own typography, layout and scripts.
   if(!portable&&!window.manorFromDoor){
@@ -20,7 +21,12 @@
   }
   if(document.readyState==='loading')await new Promise(res=>document.addEventListener('DOMContentLoaded',res,{once:true}));
   const cast=MANOR.cast.map(item=>({...item,name:MadoCast.data[item.rig].title}));
-  let g=cast.find(item=>item.name===id)||cast[0];
+  // A native link or a bookmark from the first shortcut version can omit
+  // the name. Pick once, then pin the result in the URL for this page.
+  const supplied=cast.find(item=>item.name===id);
+  const draw=instant&&(!params.get('guide')||!supplied);
+  let g=draw?cast[Math.floor(Math.random()*cast.length)]:(supplied||cast[0]);
+  if(draw)updateQuery('guide',g.name.toLowerCase());
   const sound=window.ManorSound,voice=window.GuideVoice;
   sound.scene?.('site');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -103,6 +109,9 @@
     width:64px;height:64px;border-radius:50%;background:var(--color)}
    #launch span{position:absolute;inset:0;border-radius:50%;overflow:hidden}
    #launch img{position:absolute;max-width:none;width:248%;height:auto}
+   #launch .intro-name{inset:50% calc(100% + 11px) auto auto;transform:translateY(-50%);border-radius:2px;
+    color:var(--paper);background:var(--ink);padding:7px 10px;border-left:4px solid var(--color);
+    font:800 12px/1.1 Arial,sans-serif;letter-spacing:.04em}
    #launch svg{position:absolute;right:-7px;bottom:-5px;background:var(--ink);border:1px solid var(--paper);border-radius:50%;color:var(--paper);width:24px;height:24px;padding:4px}
    .wave{height:12px;display:flex;align-items:center;gap:2px}
    .wave i{display:block;width:2px;height:28%;background:var(--color)}
@@ -154,8 +163,8 @@
   const thumb=$('#launch img'),chooser=$('#chooser'),change=$('#change');
   const buttons=[...chooser.querySelectorAll('button')];
   const imageFor=person=>window.offlineArt?.[person.name]||new URL('assets/'+person.name+'.webp',base).href;
-  let audible=(paramsPref||read('sound'))==='on',paused=reduced.matches,closed=params.get('skip')==='1',current=null;
-  if(closed){audible=false;aside.hidden=true;$('#launch').hidden=false;}
+  let audible=(paramsPref||read('sound'))==='on',paused=reduced.matches,closed=instant,current=null;
+  if(closed){aside.hidden=true;$('#launch').hidden=false;}
   let actor=null,eyes,frame=0,last=0,clock=0,aimX=0,aimY=0,faceX,faceY;
   let checkTimer,pendingAnchor=null,previousAnchor='',primed=null;
   function updateQuery(key,value){
@@ -363,7 +372,14 @@
     else{voice.mute();sound.enable(false)}
   };
   $('#min').onclick=()=>close(true);
+  if(instant){
+    const badge=document.createElement('span');
+    badge.setAttribute('aria-hidden','true');badge.className='intro-name';
+    badge.textContent=g.name;$('#launch').appendChild(badge);
+    setTimeout(()=>badge.remove(),3600);
+  }
   $('#launch').onclick=()=>{
+    $('#launch .intro-name')?.remove();
     const url=new URL(location.href);
     if(url.searchParams.has('skip')){url.searchParams.delete('skip');try{history.replaceState(history.state,'',url)}catch{}}
     close(false);

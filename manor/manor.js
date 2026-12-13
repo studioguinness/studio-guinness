@@ -99,11 +99,12 @@ function enableSound(on){
  return enabled;
 }
 let destination='',leaving=false;
-function goInside(){
+function goInside(quick=false){
  if(leaving||selected<0)return;
- syncVisit();leaving=true;
+ syncVisit(quick);leaving=true;
  try{
-  sessionStorage.setItem('studio-guinness.arrival',JSON.stringify({time:Date.now(),guide:guests[selected].name}));
+  if(quick)sessionStorage.removeItem('studio-guinness.arrival');
+  else sessionStorage.setItem('studio-guinness.arrival',JSON.stringify({time:Date.now(),guide:guests[selected].name}));
  }catch{}
  window.ManorPassage.enter(destination,()=>{
    cancelHover();clearTimeout(errorTimer);stopTalk();
@@ -113,18 +114,48 @@ function goInside(){
 }
 listen(window,'pageshow',e=>{
  if(e.persisted&&(leaving||stage==='enter')){
-   leaving=false;previous=0;setScene('choose');
+   leaving=false;previous=0;
+   document.querySelector('main').inert=false;
+   $('sound').disabled=false;
+   shortcuts.forEach(el=>el.removeAttribute('aria-busy'));
+   setScene(stage==='title'?'title':'choose');
  }
 });
-function syncVisit(){
- if(selected<0)return;
+function visitURL(quick){
  const dest=new URL(window.manorPortable?location.pathname.split('/').pop()||location.href:config.site,location.href);
- dest.searchParams.set('guide',guests[selected].name.toLowerCase());
- if(window.manorPortable)dest.searchParams.set('site','1');
+ if(quick||window.manorPortable)dest.searchParams.set('site','1');
+ if(quick)dest.searchParams.set('skip','1');
  dest.searchParams.set('sound',sound.enabled?'on':'off');
+ return dest;
+}
+// A visitor may still have the previous header link in cached HTML.
+const shortcuts=[...document.querySelectorAll('a.site-skip')];
+function syncVisit(quick=false){
+ for(const el of shortcuts)el.href=visitURL(true).href;
+ if(selected<0)return;
+ const dest=visitURL(quick);
+ dest.searchParams.set('guide',guests[selected].name.toLowerCase());
  if(dest.href===destination)return;
  destination=dest.href;
  window.ManorPassage.prepare();
+}
+for(const el of shortcuts){
+ el.href=visitURL(true).href;
+ if(el.closest('header'))el.style.pointerEvents='auto';
+ el.addEventListener('pointerenter',()=>window.ManorPassage.prepare(),{once:true});
+ el.addEventListener('focus',()=>window.ManorPassage.prepare(),{once:true});
+ el.addEventListener('click',event=>{
+   if(event.button!==0||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+   event.preventDefault();
+   if(leaving||!['title','choose'].includes(stage))return;
+   ++token;cancelHover();stopTalk();
+   selected=Math.floor(Math.random()*guests.length);
+   try{sessionStorage.setItem('studio-guinness.guide',guests[selected].name)}catch{}
+   el.setAttribute('aria-busy','true');
+   document.querySelector('main').inert=true;
+   $('sound').disabled=true;
+   goInside(true);
+ });
 }
 function pressSound(){
  if(enableSound(!sound.enabled&&!resumeRequested)&&speech.cue)replay();
@@ -244,6 +275,7 @@ $('enter').onclick=enter;
 $('confirm').onclick=()=>{if(candidate!==-1)select(candidate)};
 $('sample').onclick=$('repeat').onclick=replay;
 listen(window,'keydown',e=>{
+ if(leaving)return;
  keyboard=true;
  if(e.key==='Escape'){
   if(stage==='walk'||stage==='line')setScene('choose');
@@ -286,8 +318,11 @@ function animate(now){
 listen(window,'resize',()=>{art.reset();draw()});
 listen(preference,'change',()=>{art.reset();draw()});
 listen(document,'visibilitychange',()=>{previous=0;cancelHover()});
-$('begin').disabled=true;
-art.ready.catch(()=>message('森の画像を読み込めませんでした。ページを再読み込みしてください。')).finally(()=>$('begin').disabled=false);
+const beginButton=$('begin');
+beginButton.disabled=true;
+art.ready.catch(()=>{
+ if(!lifetime.aborted&&!leaving)message('森の画像を読み込めませんでした。ページを再読み込みしてください。');
+}).finally(()=>beginButton.disabled=false);
 if(query.get('scene')==='choose'){
  const last=guests.findIndex(g=>g.name.toLowerCase()===query.get('guide'));
  selected=last;setScene('choose');

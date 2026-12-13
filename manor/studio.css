@@ -242,7 +242,7 @@ h1.cut b+b:after{transform:translateX(calc(.68 * var(--cut-offset)));text-shadow
  h1 b:before,h1 b:after{display:none}
 }
 
-/* A direct, optional route to the portfolio, visible only on title and selection. */
+/* Keep the previous header link usable on cached copies of the entrance. */
 [data-look=studio] header nav{display:flex;align-items:center;gap:clamp(8px,2vw,30px)}
 [data-look=studio] header .site-skip{display:none;pointer-events:auto;min-height:44px;align-items:center;justify-content:center;gap:8px;padding:6px 13px;border:1px solid #f3ebdd65;color:var(--ivory);font:600 12px/1.4 var(--jp);letter-spacing:.025em;text-align:center;transition:background .18s,color .18s}
 [data-look=studio]:is([data-scene=title],[data-scene=choose]) header .site-skip{display:inline-flex}
@@ -255,4 +255,46 @@ h1.cut b+b:after{transform:translateX(calc(.68 * var(--cut-offset)));text-shadow
 @media(max-width:370px){
  [data-look=studio] header .site-skip{max-width:110px;padding-inline:5px}
  [data-look=studio] header .site-skip .ar{display:none}
+}
+
+/* Two ways into the same site. Keep the controls in their active panel. */
+[data-look=studio] .routes{display:flex;align-items:center;margin-top:clamp(32px,6.3dvh,80px);gap:clamp(18px,2.45vw,42px)}
+[data-look=studio] .routes #begin{position:relative;bottom:auto;margin:0}
+[data-look=studio] :where(.panel) .site-skip{position:relative;display:inline-flex;align-items:center;min-height:48px;gap:.8em;
+  font:700 clamp(13px,1.06vw,17px)/1.25 var(--jp);color:var(--ivory);letter-spacing:.045em;white-space:nowrap;
+  text-shadow:0 1px 6px #0b0c0ba6;outline-offset:3px;touch-action:manipulation}
+.site-skip>span{text-align:left}
+.site-skip small{display:block;font:500 clamp(10px,.79vw,13px)/1.2 var(--jp);color:#d1d0c9;letter-spacing:.055em;margin-top:.4em}
+.site-skip svg{width:1.45em;height:1.45em;transition:transform .25s var(--sweep)}
+.site-skip:is(:hover,:focus-visible) svg{transform:translateX(2px) scale(1.12)}
+.site-skip:after{position:absolute;content:'';height:3px;inset:auto 0 0 var(--pad,0px);background:var(--six);transform:scaleX(0);transform-origin:left;transition:transform .22s var(--sweep)}
+.site-skip:is(:hover,:focus-visible,:active,[aria-busy=true]):after{transform:scaleX(1)}
+#direct{--pad:clamp(18px,2.45vw,42px);padding-inline-start:var(--pad)}
+#direct:before{content:'';position:absolute;left:0;height:72%;width:1px;background:#f3ebdd61}
+[data-look=studio] #surprise{position:absolute;right:var(--edge-x);top:calc(var(--head) + 4dvh + 10px);z-index:2}
+[data-look=studio] .heading{padding-right:max(13vw,180px)}
+@media(max-aspect-ratio:6/5){
+ [data-look=studio] .routes{position:absolute;left:var(--hero-x);bottom:max(10dvh,calc(var(--safe) + 30px));margin:0}
+ [data-look=studio] .routes #begin{gap:clamp(12px,3.4vw,27px)}
+ [data-look=studio] .heading{padding-right:0}
+ [data-look=studio] #surprise{right:6.5vw;top:calc(var(--head) + 3.3dvh - 16px);min-height:44px;font-size:12px;gap:7px}
+ [data-look=studio] .previewing #surprise{top:calc(var(--head) + 2.2dvh - 14px)}
+ .site-skip svg{width:1.38em;height:1.38em}
+}
+@media(max-width:399px){
+ [data-look=studio] .routes{gap:3.5vw}
+ [data-look=studio] #direct{--pad:3.5vw;font-size:12px;gap:7px}
+ [data-look=studio] .routes #begin{font-size:14px;gap:10px}
+ [data-look=studio] .routes #begin:after{height:41px}
+ [data-look=studio] #surprise{font-size:11px;gap:5px}
+ .site-skip small{letter-spacing:0}
+}
+@media(max-height:530px) and (min-aspect-ratio:6/5){
+ [data-look=studio] .routes{margin-top:5dvh}
+ [data-look=studio] #surprise{top:calc(var(--head) + 3dvh - 11px);font-size:12px;min-height:42px}
+ [data-look=studio] #choose.previewing .kicker{right:154px}
+ [data-look=studio] .previewing .heading{padding-right:308px}
+}
+@media(prefers-reduced-motion:reduce){
+ .panel,.site-skip,.site-skip *,.site-skip:after{transition:none!important}
 }

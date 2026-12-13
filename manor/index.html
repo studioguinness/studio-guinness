@@ -9,7 +9,7 @@
 <link rel="icon" href="./assets/crest.svg">
 <link rel="preload" as="image" href="./assets/avenue.webp">
 <link rel="stylesheet" href="./manor.css">
-<link rel="stylesheet" href="./studio.css">
+<link rel="stylesheet" href="./studio.css?v=entry2">
 </head>
 <body data-look="studio" data-scene="title">
 <svg id="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -20,6 +20,11 @@
   </g>
  </symbol>
  <symbol id="next" viewBox="0 0 34 16"><path d="M1 8H32M23 1q2 5 9 7-7 2-9 7" stroke="currentColor" stroke-width="1.15" fill="none"/><path d="M6 8l4-2 4 2-4 2z" fill="currentColor"/></symbol>
+ <symbol id="shuffle" viewBox="0 0 24 24">
+  <g stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" fill="none">
+   <path d="M2 6h3c6 0 7 12 13 12h4M18 14l4 4-4 4M2 18h3c2 0 3.3-1.4 4.8-3.7M14 9c1.2-1.9 2.5-3 4-3h4M18 2l4 4-4 4"/>
+  </g>
+ </symbol>
 </defs>
 </svg>
 <div id="world" aria-hidden="true">
@@ -34,7 +39,6 @@
 <header>
  <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M11 4 34 6 42 24 29 41 8 37 2 17Z"/></svg><span>STUDIO<br>GUINNESS</span></div>
  <nav aria-label="表示設定">
- <a class="site-skip" href="../index.html?site=1&amp;sound=off&amp;skip=1">スキップしてWEBサイトに入る <svg class="ar" aria-hidden="true"><use href="#next"/></svg></a>
  <button class="tool" id="sound" aria-label="音をオンにする" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/><path d="M2 22 22 2" stroke="#09212a" stroke-width="4" class="mute"/><path d="M2 22 22 2" class="mute"/></svg><span>SOUND <b>OFF</b></span></button>
  </nav>
 </header>
@@ -44,12 +48,18 @@
    <span class="intro-label">Six Maids. Six Colors.</span>
    <h1><b data-print="THE SIX">The Six</b> <b data-print="MAIDS">Maids<span aria-hidden="true">.</span></b></h1>
   </div>
-  <button id="begin" class="gilt"><span>森を進む</span><svg class="ar" aria-hidden="true"><use href="#next"/></svg></button>
+  <div class="routes">
+   <button id="begin" class="gilt"><span>森を進む</span><svg class="ar" aria-hidden="true"><use href="#next"/></svg></button>
+   <a class="site-skip" id="direct" href="../index.html?site=1&amp;skip=1&amp;sound=off" aria-label="サイトへ直行。森とキャラ選択をスキップし、案内役はランダムに決定">
+    <svg aria-hidden="true"><use href="#shuffle"/></svg>
+    <span>サイトへ直行<small>案内役はランダム</small></span>
+   </a>
+  </div>
   <div class="spectrum" aria-hidden="true"></div>
  </section>
  <section class="panel" id="walk" aria-label="木々のトンネル" inert>
   <div class="track" aria-hidden="true"><i></i></div>
-  <button class="small" id="skip">スキップ <svg class="ar" aria-hidden="true"><use href="#next"/></svg></button>
+  <button class="small" id="skip" aria-label="森をスキップして案内役を選ぶ">森をスキップ <svg class="ar" aria-hidden="true"><use href="#next"/></svg></button>
  </section>
  <section class="panel" id="choose" aria-label="案内役を選ぶ" inert>
   <div class="heading">
@@ -58,6 +68,9 @@
    </div>
    <h2 id="greeting" aria-live="polite">案内役をお選びください</h2>
   </div>
+  <a class="site-skip" id="surprise" href="../index.html?site=1&amp;skip=1&amp;sound=off" aria-label="おまかせで入る。案内役をランダムに選び、サイトへ直行">
+   <svg aria-hidden="true"><use href="#shuffle"/></svg><span>おまかせで入る</span>
+  </a>
   <div id="cast"></div>
   <button class="small reverse" id="home"><svg class="ar" aria-hidden="true"><use href="#next"/></svg>森の入口へ</button>
   <button class="small" id="confirm" hidden>この子に決める <svg class="ar" aria-hidden="true"><use href="#next"/></svg></button>
@@ -80,6 +93,6 @@
 <div id="notice" role="status" hidden></div>
 <script src="./cast.js"></script><script src="./accessories.js"></script><script src="./motion.js"></script>
 <script src="./performer.js"></script><script src="./sound.js"></script><script src="./voice.js"></script>
-<script src="./settings.js"></script><script src="./passage.js"></script><script src="./signal.js"></script><script src="./forest.js"></script><script src="./manor.js"></script>
+<script src="./settings.js"></script><script src="./passage.js"></script><script src="./signal.js"></script><script src="./forest.js"></script><script src="./manor.js?v=entry2"></script>
 </body>
 </html>
