@@ -241,3 +241,18 @@ h1.cut b+b:after{transform:translateX(calc(.68 * var(--cut-offset)));text-shadow
 @media(prefers-reduced-motion:reduce){
  h1 b:before,h1 b:after{display:none}
 }
+
+/* A direct, optional route to the portfolio, visible only on title and selection. */
+[data-look=studio] header nav{display:flex;align-items:center;gap:clamp(8px,2vw,30px)}
+[data-look=studio] header .site-skip{display:none;pointer-events:auto;min-height:44px;align-items:center;justify-content:center;gap:8px;padding:6px 13px;border:1px solid #f3ebdd65;color:var(--ivory);font:600 12px/1.4 var(--jp);letter-spacing:.025em;text-align:center;transition:background .18s,color .18s}
+[data-look=studio]:is([data-scene=title],[data-scene=choose]) header .site-skip{display:inline-flex}
+[data-look=studio] header .site-skip:is(:hover,:focus-visible){background:var(--ivory);color:var(--bg)}
+[data-look=studio] header .site-skip .ar{width:20px;height:12px}
+@media(max-width:680px){
+ [data-look=studio] header .site-skip{max-width:126px;padding:3px 7px;font-size:10px;min-height:36px;letter-spacing:0;gap:4px}
+ [data-look=studio] header .site-skip .ar{width:14px}
+}
+@media(max-width:370px){
+ [data-look=studio] header .site-skip{max-width:110px;padding-inline:5px}
+ [data-look=studio] header .site-skip .ar{display:none}
+}

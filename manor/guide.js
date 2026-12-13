@@ -154,7 +154,8 @@
   const thumb=$('#launch img'),chooser=$('#chooser'),change=$('#change');
   const buttons=[...chooser.querySelectorAll('button')];
   const imageFor=person=>window.offlineArt?.[person.name]||new URL('assets/'+person.name+'.webp',base).href;
-  let audible=(paramsPref||read('sound'))==='on',paused=reduced.matches,closed=false,current=null;
+  let audible=(paramsPref||read('sound'))==='on',paused=reduced.matches,closed=params.get('skip')==='1',current=null;
+  if(closed){audible=false;aside.hidden=true;$('#launch').hidden=false;}
   let actor=null,eyes,frame=0,last=0,clock=0,aimX=0,aimY=0,faceX,faceY;
   let checkTimer,pendingAnchor=null,previousAnchor='',primed=null;
   function updateQuery(key,value){
@@ -362,7 +363,11 @@
     else{voice.mute();sound.enable(false)}
   };
   $('#min').onclick=()=>close(true);
-  $('#launch').onclick=()=>close(false);
+  $('#launch').onclick=()=>{
+    const url=new URL(location.href);
+    if(url.searchParams.has('skip')){url.searchParams.delete('skip');try{history.replaceState(history.state,'',url)}catch{}}
+    close(false);
+  };
   root.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&!closed){e.preventDefault();if(!chooser.hidden)choosing(false);else if(current)menu();else close(true)}
     const delta=({ArrowLeft:-1,ArrowRight:1,ArrowUp:-3,ArrowDown:3})[e.key];
