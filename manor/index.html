@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141615">
+<title>六人のメイド達 ｜ STUDIO GUINNESS</title>
+<meta name="description" content="月夜の森の小径を抜けて、六人のメイドが待つお屋敷へ。">
+<link rel="icon" href="./assets/crest.svg">
+<link rel="preload" as="image" href="./assets/avenue.webp">
+<link rel="stylesheet" href="./manor.css">
+<link rel="stylesheet" href="./studio.css">
+</head>
+<body data-look="studio" data-scene="title">
+<svg id="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <symbol id="voice-icon" viewBox="0 0 24 24">
+  <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.65">
+   <path d="M3 9h4l5-4v14l-5-4H3zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
+  </g>
+ </symbol>
+ <symbol id="next" viewBox="0 0 34 16"><path d="M1 8H32M23 1q2 5 9 7-7 2-9 7" stroke="currentColor" stroke-width="1.15" fill="none"/><path d="M6 8l4-2 4 2-4 2z" fill="currentColor"/></symbol>
+</defs>
+</svg>
+<div id="world" aria-hidden="true">
+  <div id="estate"><img src="./assets/estate.webp" alt=""><div id="door"><div id="threshold"></div><i></i><i></i></div></div>
+  <img id="avenue" src="./assets/avenue.webp" alt="" fetchpriority="high">
+  <div id="trees"></div>
+  <div id="mist"></div>
+  <div id="shade"></div>
+  <canvas id="lights"></canvas>
+</div>
+<canvas id="splice" aria-hidden="true"></canvas>
+<header>
+ <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M11 4 34 6 42 24 29 41 8 37 2 17Z"/></svg><span>STUDIO<br>GUINNESS</span></div>
+ <nav aria-label="表示設定">
+ <button class="tool" id="sound" aria-label="音をオンにする" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/><path d="M2 22 22 2" stroke="#09212a" stroke-width="4" class="mute"/><path d="M2 22 22 2" class="mute"/></svg><span>SOUND <b>OFF</b></span></button>
+ </nav>
+</header>
+<main>
+ <section id="title" class="panel" aria-label="森の入口">
+  <div class="logotype">
+   <span class="intro-label">Six Maids. Six Colors.</span>
+   <h1><b data-print="THE SIX">The Six</b> <b data-print="MAIDS">Maids<span aria-hidden="true">.</span></b></h1>
+  </div>
+  <button id="begin" class="gilt"><span>森を進む</span><svg class="ar" aria-hidden="true"><use href="#next"/></svg></button>
+  <div class="spectrum" aria-hidden="true"></div>
+ </section>
+ <section class="panel" id="walk" aria-label="木々のトンネル" inert>
+  <div class="track" aria-hidden="true"><i></i></div>
+  <button class="small" id="skip">スキップ <svg class="ar" aria-hidden="true"><use href="#next"/></svg></button>
+ </section>
+ <section class="panel" id="choose" aria-label="案内役を選ぶ" inert>
+  <div class="heading">
+   <div class="kicker"><span id="candidate">The Six Maids</span>
+    <button class="listen" id="sample" type="button" hidden><svg aria-hidden="true"><use href="#voice-icon"/></svg><span>声を聞く</span></button>
+   </div>
+   <h2 id="greeting" aria-live="polite">案内役をお選びください</h2>
+  </div>
+  <div id="cast"></div>
+  <button class="small reverse" id="home"><svg class="ar" aria-hidden="true"><use href="#next"/></svg>森の入口へ</button>
+  <button class="small" id="confirm" hidden>この子に決める <svg class="ar" aria-hidden="true"><use href="#next"/></svg></button>
+ </section>
+ <div id="player" aria-hidden="true"><canvas id="actor"></canvas></div>
+ <section class="panel" id="line" inert aria-label="お出迎え">
+  <div class="words">
+   <h2 class="signature" id="speaker"></h2>
+   <p id="caption" aria-live="polite"></p>
+   <div class="reply">
+    <button class="gilt" id="enter"><span>一緒に入る</span><svg class="ar" aria-hidden="true"><use href="#next"/></svg></button>
+    <button class="listen" id="repeat" type="button"><svg aria-hidden="true"><use href="#voice-icon"/></svg><span>声を聞く</span></button>
+   </div>
+  </div>
+  <button class="small reverse" id="back"><svg class="ar" aria-hidden="true"><use href="#next"/></svg>選び直す</button>
+ </section>
+ <section class="panel" id="entering" inert aria-label="館の扉を開いて作品ページに進む"></section>
+</main>
+<div id="through" aria-hidden="true"></div>
+<div id="notice" role="status" hidden></div>
+<script src="./cast.js"></script><script src="./accessories.js"></script><script src="./motion.js"></script>
+<script src="./performer.js"></script><script src="./sound.js"></script><script src="./voice.js"></script>
+<script src="./settings.js"></script><script src="./passage.js"></script><script src="./signal.js"></script><script src="./forest.js"></script><script src="./manor.js"></script>
+</body>
+</html>

@@ -1,84 +1,111 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#141615">
-<title>六人のメイド達 ｜ STUDIO GUINNESS</title>
-<meta name="description" content="月夜の森の小径を抜けて、六人のメイドが待つお屋敷へ。">
-<link rel="icon" href="./assets/crest.svg">
-<link rel="preload" as="image" href="./assets/avenue.webp">
-<link rel="stylesheet" href="./manor.css">
-<link rel="stylesheet" href="./studio.css">
+<meta name="description" content="Studio Guinness。オリジナルキャラクターと世界観を核に、映像、音楽、物語、アートワークを横断する個人クリエイティブスタジオ。">
+<title>STUDIO GUINNESS — Creative Portfolio</title>
+<link rel="icon" href="assets/identity/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/identity/favicon-180.png" sizes="180x180">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="revision.css">
+<link rel="stylesheet" href="stories.css">
+<script src="data.js" defer></script><script src="main.js" defer></script><script src="music.js" defer></script>
+<script src="stories-data.js" defer></script><script src="stories.js" defer></script>
+<!-- THE SIX MAIDS: the bare homepage opens the manor entrance; direct content URLs remain available. -->
+<script>
+if(location.pathname.endsWith('/') && !location.search && !location.hash){
+  location.replace(new URL('./manor/',location.href).href);
+}
+</script>
+<script src="./manor/arrival.js"></script>
+<script src="./manor/guide.js" defer></script>
 </head>
-<body data-look="studio" data-scene="title">
-<svg id="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<defs>
- <symbol id="voice-icon" viewBox="0 0 24 24">
-  <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.65">
-   <path d="M3 9h4l5-4v14l-5-4H3zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
-  </g>
- </symbol>
- <symbol id="next" viewBox="0 0 34 16"><path d="M1 8H32M23 1q2 5 9 7-7 2-9 7" stroke="currentColor" stroke-width="1.15" fill="none"/><path d="M6 8l4-2 4 2-4 2z" fill="currentColor"/></symbol>
-</defs>
-</svg>
-<div id="world" aria-hidden="true">
-  <div id="estate"><img src="./assets/estate.webp" alt=""><div id="door"><div id="threshold"></div><i></i><i></i></div></div>
-  <img id="avenue" src="./assets/avenue.webp" alt="" fetchpriority="high">
-  <div id="trees"></div>
-  <div id="mist"></div>
-  <div id="shade"></div>
-  <canvas id="lights"></canvas>
-</div>
-<canvas id="splice" aria-hidden="true"></canvas>
-<header>
- <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M11 4 34 6 42 24 29 41 8 37 2 17Z"/></svg><span>STUDIO<br>GUINNESS</span></div>
- <nav aria-label="表示設定">
- <button class="tool" id="sound" aria-label="音をオンにする" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/><path d="M2 22 22 2" stroke="#09212a" stroke-width="4" class="mute"/><path d="M2 22 22 2" class="mute"/></svg><span>SOUND <b>OFF</b></span></button>
- </nav>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="header wrap">
+<a class="brand" href="#top" aria-label="Studio Guinness トップ"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M11 4 34 6 42 24 29 41 8 37 2 17Z"/></svg><span>STUDIO<br>GUINNESS</span></a>
+<nav aria-label="メインナビゲーション"><a href="#projects">PROJECTS</a><a href="#artwork">ARTWORK</a><a href="#about">ABOUT</a></nav>
+<span class="header-note">INDEPENDENT CREATIVE STUDIO</span>
 </header>
-<main>
- <section id="title" class="panel" aria-label="森の入口">
-  <div class="logotype">
-   <span class="intro-label">Six Maids. Six Colors.</span>
-   <h1><b data-print="THE SIX">The Six</b> <b data-print="MAIDS">Maids<span aria-hidden="true">.</span></b></h1>
-  </div>
-  <button id="begin" class="gilt"><span>森を進む</span><svg class="ar" aria-hidden="true"><use href="#next"/></svg></button>
-  <div class="spectrum" aria-hidden="true"></div>
- </section>
- <section class="panel" id="walk" aria-label="木々のトンネル" inert>
-  <div class="track" aria-hidden="true"><i></i></div>
-  <button class="small" id="skip">スキップ <svg class="ar" aria-hidden="true"><use href="#next"/></svg></button>
- </section>
- <section class="panel" id="choose" aria-label="案内役を選ぶ" inert>
-  <div class="heading">
-   <div class="kicker"><span id="candidate">The Six Maids</span>
-    <button class="listen" id="sample" type="button" hidden><svg aria-hidden="true"><use href="#voice-icon"/></svg><span>声を聞く</span></button>
-   </div>
-   <h2 id="greeting" aria-live="polite">案内役をお選びください</h2>
-  </div>
-  <div id="cast"></div>
-  <button class="small reverse" id="home"><svg class="ar" aria-hidden="true"><use href="#next"/></svg>森の入口へ</button>
-  <button class="small" id="confirm" hidden>この子に決める <svg class="ar" aria-hidden="true"><use href="#next"/></svg></button>
- </section>
- <div id="player" aria-hidden="true"><canvas id="actor"></canvas></div>
- <section class="panel" id="line" inert aria-label="お出迎え">
-  <div class="words">
-   <h2 class="signature" id="speaker"></h2>
-   <p id="caption" aria-live="polite"></p>
-   <div class="reply">
-    <button class="gilt" id="enter"><span>一緒に入る</span><svg class="ar" aria-hidden="true"><use href="#next"/></svg></button>
-    <button class="listen" id="repeat" type="button"><svg aria-hidden="true"><use href="#voice-icon"/></svg><span>声を聞く</span></button>
-   </div>
-  </div>
-  <button class="small reverse" id="back"><svg class="ar" aria-hidden="true"><use href="#next"/></svg>選び直す</button>
- </section>
- <section class="panel" id="entering" inert aria-label="館の扉を開いて作品ページに進む"></section>
+<main id="main">
+<section class="hero wrap" id="top" aria-labelledby="hero-title">
+<div class="eyebrow hero-eyebrow"><span>WELCOME TO THE CREATIVE JUNKYARD.</span><span>CREATED BY GUINNESS / JP</span></div>
+<h1 id="hero-title">STUDIO GUINNESS</h1>
+<div class="hero-intro"><p class="manifesto">BUILD IT! BREAK IT!!<br>REBUILD IT!!!</p><div><p class="jp-lead">キャラクターから、世界が広がる。</p><p class="intro-copy">映像、音楽、物語、アートワーク。<br>好きな表現を組み合わせて、一つの世界をつくる。</p></div><a class="round-link" href="#projects" aria-label="プロジェクトを見る">↓</a></div>
+<a class="hero-film" data-video="OLDas-qk14I" href="https://youtu.be/OLDas-qk14I" target="_blank" rel="noopener noreferrer" aria-label="代表映像 THE SIX をYouTubeで見る（新しいタブ）"><img src="assets/revision/work-5ca0a50a5d.webp" width="1920" height="1080" alt="THE SIX MAIDS — 六人のメイドが並ぶ代表映像のビジュアル" fetchpriority="high"><span class="play" aria-hidden="true">▶</span></a>
+<div class="film-caption"><span><span class="tiny-tag">FEATURED FILM</span> THE SIX</span><a href="https://youtu.be/OLDas-qk14I" target="_blank" rel="noopener noreferrer">YouTubeで見る <span aria-hidden="true">↗</span></a></div>
+<nav class="discipline-strip" aria-label="作品ジャンルから見る"><a href="#character">CHARACTER</a><a href="#animation">ANIMATION</a><a href="#artwork">ARTWORK</a><a href="#music">MUSIC / VOICE</a><a href="#story">STORY</a><a href="#manga">MANGA</a><a href="#links">LINK</a></nav>
+</section>
+<section class="section wrap" id="projects" aria-labelledby="six-title">
+<div class="section-label"><span>01 / ORIGINAL WORLD</span><span>THE SIX MAIDS</span></div>
+<div class="six-layout">
+<figure class="six-visual"><img src="assets/revision/work-4d305b3c82.webp" width="1254" height="1254" alt="THE SIX MAIDS — 森の中に集う六人のメイドのキービジュアル" loading="lazy"><figcaption>THE SIX MAIDS / KEY VISUAL</figcaption></figure>
+<div class="six-copy"><span class="project-kicker">SIX MAIDS. SIX COLORS.</span><h2 id="six-title">THE SIX<br>MAIDS<span class="color-dot mei" aria-hidden="true">.</span></h2>
+<p class="project-lead">6人のメイド、６人の色、６人の音色。<br>彼女達の世界。</p>
+<p class="body-copy">6人のメイド達を中心とする、オリジナルファンタジー世界。<br>キャラクターの個性と物語をアニメーション、音楽、アートワーク、小説…そしてAIキャラクターで様々な媒体を跨いで表現する世界。</p></div>
+</div>
+</section>
+<section class="section wrap animation" id="animation" aria-labelledby="animation-title">
+<div class="section-label"><span>02 / ANIMATION</span><span>FILM & MOTION</span></div>
+<div class="section-heading"><h2 id="animation-title">ANIMATION<span class="color-dot shino" aria-hidden="true">.</span></h2></div>
+<div class="film-rows" id="animation-films" aria-label="映像作品"></div>
+<div class="gallery-more"><button id="more-films" class="outline-button" type="button" aria-controls="animation-films" hidden></button></div>
+</section>
+<section class="section wrap" id="artwork" aria-labelledby="art-title"><div class="section-label"><span>03 / VISUAL EXPLORATIONS</span><span>SELECTED ARTWORK</span></div><div class="art-heading"><h2 id="art-title">ARTWORK<span class="color-dot suzu" aria-hidden="true">.</span></h2><p>世界を描く。個性をかたちにする。<br>キービジュアルから、デザインの細部まで。</p></div><div class="gallery-controls" id="character"><div class="category-filters" id="art-filters" role="group" aria-label="作品の分類で絞り込む"></div><p class="gallery-count" id="gallery-status" role="status" aria-live="polite" aria-atomic="true"></p></div><div class="art-grid" id="art-grid"></div><div class="gallery-more"><button class="outline-button" id="load-more" type="button" hidden>作品をもっと見る</button></div><noscript><p class="body-copy">作品ギャラリーとページ内動画再生にはJavaScriptを有効にしてください。映像は各YouTubeリンクからご覧いただけます。</p></noscript></section>
+<section class="section wrap music-section" id="music" aria-labelledby="music-title">
+<div class="section-label"><span>04 / MUSIC & VOICE</span><span>SOUND & VISUALS</span></div>
+<div class="section-heading"><h2 id="music-title"><span class="audio-heading-part">MUSIC /</span> <span class="audio-heading-part">VOICE<span class="color-dot eri" aria-hidden="true">.</span></span></h2></div>
+<div id="music-library"></div>
+</section>
+<section class="section wrap story-section" id="story" aria-labelledby="story-title">
+<div class="section-label"><span>05 / STORY</span><span>FRAGMENTS OF THE WORLD</span></div>
+<div class="editorial-grid"><div class="section-heading"><h2 id="story-title">STORY<span class="color-dot sana" aria-hidden="true">.</span></h2></div>
+<div class="editorial-copy"><h3>物語は、ひとつの場所にはない。</h3><p>6人のメイド達が暮らす、とある王国。</p>
+<p>何気ない日常、不可解な事件、隠された過去。<br>彼女達の物語は、会話や記録、日記、そして映像の中に断片として残されている。</p>
+<p>どこから触れるか、何を知るか。<br>その順番さえ、あなたの自由。</p>
+<p>散らばった断片を拾い集めたとき、きっと世界の見え方が変わる。</p>
+<p class="welcome-in">WELCOME IN.</p>
+<a class="outline-button story-link" href="#story-library">物語を読む <span aria-hidden="true">↓</span></a>
+</div></div>
+<div id="story-library" aria-label="物語の作品と目次"></div>
+<p id="story-status" role="status"></p>
+<article id="story-reader" class="story-reader" hidden aria-labelledby="reader-title"></article>
+<noscript><p class="body-copy">物語の表示にはJavaScriptを有効にしてください。</p></noscript>
+</section>
+<section class="section wrap manga-section" id="manga" aria-labelledby="manga-title">
+<div class="section-label"><span>06 / MANGA</span><span>THE SIX MAIDS</span></div>
+<div class="manga-layout">
+<div class="section-heading"><h2 id="manga-title">MANGA<span class="manga-stop" aria-hidden="true"></span></h2></div>
+<a class="manga-book" href="./false-alarm.html" aria-label="FALSE ALARM #01 を読む（全30ページ）">
+<img src="assets/false-alarm/01.webp" width="1416" height="2000" alt="六人のメイドが並ぶ『FALSE ALARM』の表紙" loading="lazy">
+<span class="manga-caption"><strong>FALSE ALARM #01</strong><span>全30ページを読む ↗</span></span>
+</a></div></section>
+<section class="section wrap link-section" id="links" aria-labelledby="links-title">
+<div class="section-label"><span>07 / LINK</span><span>EXPLORE THE JUNKYARD</span></div>
+<div class="editorial-grid"><div class="section-heading"><h2 id="links-title">LINK<span class="color-dot lili" aria-hidden="true">.</span></h2></div>
+<div class="editorial-copy"><h3>世界の断片は、ここにも。</h3><p>イラスト、映像、音楽、物語、そしてキャラクター達との会話。</p>
+<p>STUDIO GUINNESSの作品は、さまざまなプラットフォームに散らばっている。</p><p class="link-motto">WELCOME TO THE CREATIVE JUNKYARD.</p></div></div>
+<div id="official-links" aria-label="公式アカウント"></div>
+</section>
+<section class="section wrap about-section" id="about" aria-labelledby="about-title">
+<div class="section-label"><span>08 / ABOUT</span><span>STUDIO GUINNESS</span></div>
+<div class="editorial-grid"><div class="section-heading"><h2 id="about-title">ABOUT</h2></div>
+<div class="editorial-copy"><h3 class="build-motto"><span>BUILD IT.</span> <span>BREAK IT.</span> <span>REBUILD IT.</span></h3>
+<p>オリジナルキャラクターと世界観を中心に、映像、音楽、イラスト、物語を横断して制作しています。</p>
+<p>AIを制作ツールとして活用しながら、編集、構成、演出、グラフィックデザインを組み合わせ、新しい表現方法を探求しています。</p></div></div>
+<div class="creator-profile"><div class="creator-identity"><img class="creator-avatar" src="assets/identity/about.webp" width="768" height="768" alt="GUINNESS — 自画像キャラクター" loading="lazy"><h3>GUINNESS / ぎねす</h3><p>Art Direction / Fashion Converter</p></div>
+<div class="editorial-copy"><p class="creator-lead">ファッション・アニメ・ゲーム関連のアパレルOEM/ODMを本業とするジャンク屋。</p>
+<p>衣服の構造やデザインに携わる一方、AIを活用したキャラクター制作、映像演出、音楽制作、グラフィックデザインなど、ジャンルを横断した創作活動を展開しています。</p>
+<p class="creator-principle">自分ができないことはAIで。<br>AIができないことは自分で。</p>
+<p>技術やジャンルにとらわれず、思いついたアイデアを形にすることを楽しんでいます。</p></div></div>
+<p class="junkyard-signoff">WELCOME TO THE<br>CREATIVE JUNKYARD</p>
+</section>
 </main>
-<div id="through" aria-hidden="true"></div>
-<div id="notice" role="status" hidden></div>
-<script src="./cast.js"></script><script src="./accessories.js"></script><script src="./motion.js"></script>
-<script src="./performer.js"></script><script src="./sound.js"></script><script src="./voice.js"></script>
-<script src="./settings.js"></script><script src="./passage.js"></script><script src="./signal.js"></script><script src="./forest.js"></script><script src="./manor.js"></script>
-</body>
-</html>
+<dialog id="art-lightbox" aria-labelledby="lightbox-title" aria-describedby="lightbox-position">
+<div class="lightbox-shell"><header class="lightbox-header"><p id="lightbox-position" aria-live="polite"></p><button class="lightbox-close" type="button" aria-label="拡大表示を閉じる">閉じる <span aria-hidden="true">×</span></button></header>
+<div class="lightbox-stage"><button id="lightbox-prev" class="lightbox-arrow previous" type="button" aria-label="前の作品">←</button><img id="lightbox-image" alt=""><button id="lightbox-next" class="lightbox-arrow next" type="button" aria-label="次の作品">→</button></div>
+<footer class="lightbox-footer"><div><p id="lightbox-category"></p><h2 id="lightbox-title"></h2></div><p class="lightbox-help">← → 作品切替 / Esc 閉じる</p></footer></div>
+</dialog>
+<footer class="footer wrap"><span>© STUDIO GUINNESS</span><span>BUILD IT! BREAK IT!! REBUILD IT!!!</span><a href="#top">BACK TO TOP ↑</a></footer>
+</body></html>
