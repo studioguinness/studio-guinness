@@ -14,7 +14,7 @@
 <script src="stories-data.js" defer></script><script src="stories.js" defer></script>
 <!-- THE SIX MAIDS: the bare homepage opens the manor entrance; direct content URLs remain available. -->
 <script>
-if(location.pathname.endsWith('/') && !location.search && !location.hash){
+if(location.pathname.endsWith('/') && !location.hash && !['guide','sound','site'].some(key => new URLSearchParams(location.search).has(key))){
   location.replace(new URL('./manor/',location.href).href);
 }
 </script>
