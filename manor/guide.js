@@ -16,7 +16,8 @@
     await Promise.all(files.map(name=>new Promise((resolve,reject)=>{
       const s=document.createElement('script');
       s.async=false;s.onload=resolve;s.onerror=()=>reject(Error('Could not load '+name));
-      s.src=new URL(name+'.js',base).href;document.head.append(s);
+      const version=['cast','accessories','motion','performer'].includes(name)?'?v=rig3':'';
+      s.src=new URL(name+'.js'+version,base).href;document.head.append(s);
     })));
   }
   if(document.readyState==='loading')await new Promise(res=>document.addEventListener('DOMContentLoaded',res,{once:true}));

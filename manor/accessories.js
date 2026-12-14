@@ -20,7 +20,27 @@ function makeAccessoryPose(eyes, t, power, bow=0, lookX=0, lookY=0) {
     pivot(x,y+length*.67,width*.7,length*.77,x,y,.046*flutter,0,.85*trail);
   }
 
+  // The hems lag the posture instead of sharing a whole-image rocking motion.
+  // Local envelopes include the cloth but stop above the feet and clear the face.
+  const skirt = {
+    suzu:[487,1057,894,1057,.83], twins:[410,965,926,910,1.1],
+    long:[438,1059,896,1065,.76], bun:[381,982,901,1047,.94],
+    side:[340,1010,815,1040,.95], silver:[453,1033,864,1041,.82]
+  }[rig];
+  if (skirt) {
+    const [lX,lY,rX,rY,gain]=skirt;
+    const cloth=gain*(.78*sin(1.04*t-1.25)+.22*sin(1.93*t-.62)+.24*bow+.10*lookX);
+    pivot(lX,lY,125,157,lX+57,lY-128,.024*cloth,1.7*cloth,1.0*flutter);
+    pivot(rX,rY,125,157,rX-57,rY-128,.024*cloth,1.7*cloth,-1.0*flutter);
+  }
+
   switch (rig) {
+    case 'suzu':
+      // The wolf ears and tail remain driven by their existing separate rig.
+      // Only the ends of the tied cloth and side hair are added here.
+      pivot(740,389,45,70,761,328,.033*trail);
+      pivot(708,437,92,70,717,382,.028*swing);
+      break;
     case 'twins':
       if (hair) {
         // The right pigtail lies behind the raised fingers.
@@ -99,7 +119,7 @@ function makeAccessoryPose(eyes, t, power, bow=0, lookX=0, lookY=0) {
         pivot(287,1595,205,147,356,1445,.034*sin(t*1.88-1.63),0,2.5*trail);
       }
       break;
-    default:return null;
+    default:break;
   }
   if(!fields.length)return null;
   const zero=[0,0];
