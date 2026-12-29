@@ -2519,6 +2519,14 @@ window.PORTFOLIO = {
       "posterSource": "タイトル.webp"
     },
     {
+      "youtubeId": "NtYs0HKeClE",
+      "title": "モエチャッカファイア / SUZU",
+      "project": "six",
+      "titleStatus": "provided-revision",
+      "poster": "assets/revision/suzu-moechakka-fire.webp",
+      "posterSource": "SUZU_MV_last_shot(1).webp"
+    },
+    {
       "youtubeId": "rZl4Sd4yidQ",
       "title": "ごちゃまぜ！",
       "project": "gochamaze",
@@ -2533,8 +2541,8 @@ window.PORTFOLIO = {
       "project": "six",
       "titleStatus": "provided-revision",
       "sourceTitle": "LOST & FOUND（ASTRAL EDITION）",
-      "poster": "assets/revision/work-cf92cb8c6c.webp",
-      "posterSource": "ANIMATION/LOST＆FOUND.png"
+      "poster": "assets/revision/lost-found-astral-edition.webp",
+      "posterSource": "LOST&FOUND_AE.webp"
     },
     {
       "youtubeId": "6_sPXqtK844",
@@ -2649,19 +2657,18 @@ window.PORTFOLIO = {
       "VODp6OoK6YM"
     ],
     [
+      "NtYs0HKeClE",
       "rZl4Sd4yidQ",
-      "_cl9VRyez2Y",
-      "6_sPXqtK844"
+      "_cl9VRyez2Y"
     ],
     [
+      "6_sPXqtK844",
       "dwL_KPfxotU",
-      "0FOxR2W_twU",
-      "qfcyWgOztzo"
+      "0FOxR2W_twU"
     ],
     [
-      "3YF5xZ-abkg"
-    ],
-    [
+      "qfcyWgOztzo",
+      "3YF5xZ-abkg",
       "5QB4clhFDeg"
     ]
   ],
