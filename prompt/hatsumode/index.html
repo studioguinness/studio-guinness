@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>初詣POV プロンプト | STUDIO GUINNESS</title>
+<meta name="description" content="晴れ着のキャラ絵1枚で、15秒の初詣POVアニメが作れるプロンプト配布ページ。">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f4f1e8;color:#39211f}
+header{background:#903c36;color:#fff;padding:28px 20px}header .brand{letter-spacing:.2em;font-size:12px;opacity:.85}
+h1{margin:8px 0 4px;font-size:30px}main{max-width:760px;margin:0 auto;padding:20px 20px 0}
+video,.sample{width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;display:block;background:#fff}
+.card{background:#fff;border-radius:16px;padding:18px;margin:18px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+.steps div{background:#f8ece7;border-radius:12px;padding:14px 6px;font-weight:bold;font-size:clamp(13px,3.6vw,16px)}
+.steps span{display:block;font-size:24px;color:#903c36}
+#copy{width:100%;display:block;margin:16px 0;padding:18px;font-size:20px;font-weight:bold;background:#903c36;color:#fff;border:0;border-radius:999px;cursor:pointer}
+#copy:focus-visible{outline:2px solid #903c36;outline-offset:4px}
+#copy:active{transform:scale(.98)}
+.note{font-size:13px;color:#625450;line-height:1.7;margin-bottom:0}
+.card h2{font-size:18px;margin:0 0 12px}
+</style>
+</head>
+<body>
+<header><div class="brand">STUDIO GUINNESS — PROMPT</div><h1>初詣POV</h1><div>晴れ着のキャラ絵1枚で、15秒の初詣アニメ。</div></header>
+<main>
+<div class="card">
+  <div class="steps">
+    <div><span>1</span>晴れ着のキャラ絵を用意</div>
+    <div><span>2</span>下のボタンでコピー</div>
+    <div><span>3</span>Museに絵と一緒に送る</div>
+  </div>
+  <p class="note">見本はスズ（THE SIX MAIDS）。自分のキャラの晴れ着イラストを1枚添えて、コピーしたプロンプトをそのまま送ってください。15秒・16:9、台詞なし。最後のおみくじに「大吉」が出ます。</p>
+</div>
+<video src="suzu-hatsumode-web.mp4" poster="suzu-hatsumode-poster.jpg" width="960" height="540" controls playsinline preload="none" aria-label="スズの初詣POVの見本動画"></video>
+<button id="copy" type="button">プロンプトをコピーする！</button>
+<div class="card"><h2>晴れ着の見本</h2><img class="sample" src="suzu-haregi-example.jpg" width="1280" height="720" loading="lazy" alt="見本動画より、深緑の晴れ着と藤色の帯を着たスズ"><p class="note">スズの晴れ着（見本動画より）</p></div>
+</main>
+<script>
+const encodedPrompt = "44CQ5Y+C54Wn44Go5pig5YOP44CRCjE156eS44CBMTY6OeOAguaZtOOCjOedgOWnv+OBruOCreODo+ODqeOCr+OCv+ODvOOBqOWIneipo+OBuOihjOOBj+OAgeaJi+aPj+OBjTJE44Ki44OL44Oh44Gu55+t44GE44OA44Kk44K444Kn44K544OI44CC5re75LuY44Gu5pm044KM552A44Kk44Op44K544OIMeaemuOCkuS4u+S6uuWFrOOBruWfuua6luOBq+OBmeOCi+OAgumhlOeri+OBoeOAgeebruOAgemrquOAgeS9k+agvOOAgeiAs+OChOinkuOBquOBqeOBrueJueW+tOOAgeaZtOOCjOedgOOBruiJsuafhOOAgeW4r+OAgemrqumjvuOCiuOAgee3mueUu+OBqOWhl+OCiuOCkuWFqOOCq+ODg+ODiOOBp+S/neOBpOOAguihqOaDheOBruaMr+OCjOW5heOBr+OCreODo+ODqeOCr+OCv+ODvOOBrumbsOWbsuawl+OBq+WQiOOCj+OBm+OCi+OAguWPgueFp+eUu+WDj+OBneOBruOCguOBruOBr+eUu+mdouOBq+WHuuOBleOBquOBhOOAggoK5YWo57eo44CB5LiA57eS44Gr5Yid6Kmj44Gr5p2l44Gf55u45omL44Gu5LiA5Lq656ew6KaW54K544CC6KaW6IG06ICF44Gu5ae/44Gv44CB5omL44KS44Gk44Gq44GQ44Go44GN44Gu5omL44Gg44GR44GM55S76Z2i5LiL44Gr5bCR44GX6KaL44GI44KL44CC5Yas44Gu5pyd44Gu56We56S+44CC5reh44GE5pyx44Gu6bOl5bGF44CB55+z55Wz44CB5oud5q6/44CB44GX44KB57iE44CC6IOM5pmv44Gv44KE44KP44KJ44GL44Gq44OR44K544OG44Or6Kq/44CC5Li75Lq65YWs44Gu6aGU44Go5pm044KM552A44Gu6Imy44Gv44GP44Gj44GN44KK5L+d44Gk44CCCgrjgJAw44CcMi4156eS772c5b6F44Gj44Gm44Gf44CRCumBheOCjOOBpuWIsOedgOOBl+OBn+imluiBtOiAheOBruebrue3muOAgumzpeWxheOBruiEh+OBp+W+heOBo+OBpuOBhOOBn+S4u+S6uuWFrOOBjOOAgei2s+mfs+OBq+awl+OBpeOBhOOBpuOBk+OBoeOCieOCkuWQkeOBj+OAguOCq+ODoeODqeOBjOi/keOBpeOBhOOBpuatouOBvuOCi+OAguS4u+S6uuWFrOOBr+WPo+OCkumWieOBmOOBn+OBvuOBvuOAgeecieOCkuOBu+OCk+OBruWwkeOBl+WvhOOBm+OBpuS4gOaLjeOBmOOBo+OBqOimi+OCi+OAguOAjOmBheOBhOOCiOOAjeOBjOebruWFg+OBoOOBkeOBp+S8neOCj+OCi+OAgeWwj+OBleOBj+aLl+OBreOBn+ihqOaDheOAguOBmeOBkOOBq+ebruWFg+OBjOe3qeOBv+OAgeeUu+mdouS4i+OBq+WQkeOBkeOBpuaJi+OCkuS8uOOBsOOBmeOAggoK44CQMi4144CcNS4156eS772c5omL44KS5Y+W44Gj44Gm56We56S+44G444CRCuS4u+S6uuWFrOOBjOimluiBtOiAheOBrueJh+aJi+OCkuWPluOCiuOAgeOBj+OCi+OBo+OBqOWJjeOCkuWQkeOBhOOBpuWPgumBk+OBuOmnhuOBkeWHuuOBmeOAguOCq+ODoeODqeOBr+aJi+OCkuW8leOBi+OCjOOBpuS4gOaLjemBheOCjOOBpuWKoOmAn+OBmeOCi+OAgueUu+mdouS4i+OBq+OBpOOBquOBhOOBoOaJi+OAgeS4reWkruOBq+S4u+S6uuWFrOOBruiDjOS4reOAguaZtOOCjOedgOOBruiiluOBjOaJi+WJjeOBp+aPuuOCjOOAgemzpeWxheOBruafseOBjOODrOODs+OCuuOBmeOCjOOBmeOCjOOCkuaoquWIh+OCi+OAguS4u+S6uuWFrOOBjOi1sOOCiuOBquOBjOOCieS4gOW6puOBoOOBkeiCqei2iuOBl+OBq+aMr+OCiui/lOOCi+OAgumzpeWxheOCkuOBj+OBkOOCi+WLouOBhOOBq+WQiOOCj+OBm+OBpuOAgeOBlOOBj+efreOBj+aal+i7ouOAggoK44CQNS4144CcOS4156eS772c44GK5Y+C44KK44Gu5qiq6aGU44CRCuaal+i7ouaYjuOBkeOAgeWQjOOBmOelnuekvuOBruaLneauv+WJjeOAguimluiBtOiAheOBruebrue3muOBi+OCieOAgeebruOCkumWieOBmOOBpuaJi+OCkuWQiOOCj+OBm+OCi+S4u+S6uuWFrOOBruaoqumhlOOCkuiDuOS4iuOBp+aNieOBiOOCi+OAguOCq+ODoeODqeOBr+atouOBvuOCiuOAgeWGrOOBruWFieOBjOmgrOOBqOOBvuOBpOOBkuOCkueFp+OCieOBmeOAgueliOOCiue1guOBiOOBpuebruOCkumWi+OBkeOAgemhlOOBr+aoquWQkeOBjeOBruOBvuOBvuOAgeimlue3muOBoOOBkeOBneOBo+OBqOOBk+OBoeOCieOBuOOAguimi+OCieOCjOOBpuOBhOOBn+OBqOawl+OBpeOBjeOAgeWPo+WFg+OBjOOBi+OBmeOBi+OBq+e3qeOCgOOAguebruOBjOWQiOOBo+OBn+eerOmWk+OBq+OCq+ODg+ODiOOAggoK44CQOS4144CcMTXnp5LvvZzlpKflkInvvIHjgJEK44GK44G/44GP44GY5omA44CC5Li75Lq65YWs44GM55m944GE44GK44G/44GP44GY44KS6ZaL44GP5omL5YWD44GL44KJ5aeL44KB44KL44CC44G+44Ga5pys5Lq644Gg44GR44GM57WQ5p6c44KS6Kqt44KA44CC5LiA556s5q2i44G+44Gj44Gm55uu44GM6Lyd44GN44CB6KaW6IG06ICF44Gu5pa544G444Gx44Gj44Go6aGU44KS5LiK44GS44KL44CC5ayJ44GX44GV44Gn6IKp44GM5by+44G/44CB44GK44G/44GP44GY44KS44Os44Oz44K644Gu5qiq44G45Yui44GE44KI44GP5beu44GX5Ye644GZ44CC55S76Z2i5bem5omL5YmN44Gr57SZ44CB5Y+z5aWl44Gr5Li75Lq65YWs44Gu56yR6aGU44CC57SZ44Gr44Gv57im44Gr44CM5aSn44CN44CM5ZCJ44CN44Gu5LqM5paH5a2X44CC57SZ44KS6aGU44Gr6YeN44Gt44Ga44CB5pyA5b6M44Gu5LiA56eS44Gv5paH5a2X44Go6KGo5oOF44GM5ZCM5pmC44Gr6KaL44GI44KL5L2N572u44Gn5L+d44Gk44CCCgrjgJDpn7PjgJEK5piO44KL44GE44Kq44Oq44K444OK44Or44Gu5ZKM6aKo44Kk44Oz44K544OIQkdN44CC55C044Gu55+t44GE44OV44Os44O844K644Go6Lu944GE5pyo44Gu5omT6Z+z44CC5b6F44Gh5ZCI44KP44Gb44Gn44Gv6Z+z5pWw44KS5bCR44Gq44GP44CB5omL44KS5Y+W44KL556s6ZaT44Gr44Oq44K644Og44GM5YWl44KK44CB6aeG44GR5Ye644GZ6Laz5Y+W44KK44Gr5ZCI44KP44Gb44Gm5by+44KA44CC5pqX6Lui44Gr5LiA5ouN44Gg44GR6ZaT44KS572u44GN44CB44GK5Y+C44KK44Gn44Gv5Ly05aWP44KS6JaE44GP44GZ44KL44CC44GK44G/44GP44GY44KS6ZaL44GP57SZ44Gu6Z+z44KS6IGe44GL44Gb44CB44CM5aSn5ZCJ44CN44GM44Kr44Oh44Op44Gr5ZCR44GE44Gf556s6ZaT44Gr5piO44KL44GE6Z+z44KS5LiA44Gk6bO044KJ44GX44Gm57eg44KB44KL44CC6Laz6Z+z44CB6KGj5pOm44KM44CB6YGg44GP44Gu6Yi044Gv5o6n44GI44KB44Gr44CCCgrlj7DoqZ7jgIHmjpvjgZHlo7DjgIHmrYzjgIHjg4rjg6zjg7zjgrfjg6fjg7PjgIHlj6Pjg5Hjgq/jgIHlrZfluZXjgIHjg63jgrTjgarjgZfjgILnlLvpnaLlhoXjgafoqq3jgb7jgZvjgovmloflrZfjga/jgYrjgb/jgY/jgZjjga7jgIzlpKflkInjgI3jga7jgb/jgIIK";
+const copyButton = document.getElementById('copy');
+let resetLabel;
+copyButton.addEventListener('click', async () => {
+  const text = new TextDecoder().decode(Uint8Array.from(atob(encodedPrompt), char => char.charCodeAt(0)));
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(text);
+    copied = true;
+  } catch {
+    const clipboardField = document.createElement('textarea');
+    clipboardField.value = text;
+    clipboardField.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    clipboardField.readOnly = true;
+    document.body.append(clipboardField);
+    clipboardField.select();
+    try {
+      copied = document.execCommand('copy');
+    } finally {
+      clipboardField.remove();
+      copyButton.focus({preventScroll:true});
+    }
+  }
+  copyButton.textContent = copied ? 'コピーした！絵と一緒に送ってね' : 'コピーできませんでした。もう一度お試しください';
+  clearTimeout(resetLabel);
+  resetLabel = setTimeout(() => { copyButton.textContent = 'プロンプトをコピーする！'; }, 3000);
+});
+</script>
+</body>
+</html>
