@@ -1,0 +1,30 @@
+.prompt-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.prompt-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #ffffffb3;
+  border-radius: 6px;
+  color: inherit;
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.prompt-home-link:hover {
+  background: #ffffff26;
+}
+
+.prompt-home-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
